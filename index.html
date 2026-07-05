@@ -1,43 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plan d'action — Usine Ardo</title>
+<script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3/lib/msal-browser.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
 :root, .oa-root {
-  --bg: #F2F6F3;
-  --surface: #FFFFFF;
-  --ink: #1B2B22;
-  --ink-soft: #5C6E63;
-  --accent: #1F8A46;
-  --accent-soft: #DCF0E1;
-  --steel: #2E7D9E;
-  --steel-soft: #DEEEF3;
-  --success: #1F8A46;
-  --success-soft: #DCF0E1;
-  --warning: #B8860B;
-  --warning-soft: #FBF0D2;
-  --danger: #C0392B;
-  --danger-soft: #F8DEDA;
-  --line: #D9E2DC;
-  font-family: 'IBM Plex Sans', sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-  min-height: 100%;
-  padding: 0;
-  box-sizing: border-box;
+  --bg: #F2F6F3; --surface: #FFFFFF; --ink: #1B2B22; --ink-soft: #5C6E63;
+  --accent: #1F8A46; --accent-soft: #DCF0E1; --steel: #2E7D9E; --steel-soft: #DEEEF3;
+  --success: #1F8A46; --success-soft: #DCF0E1; --warning: #B8860B; --warning-soft: #FBF0D2;
+  --danger: #C0392B; --danger-soft: #F8DEDA; --line: #D9E2DC;
+  font-family: 'IBM Plex Sans', sans-serif; color: var(--ink); background: var(--bg);
+  min-height: 100vh; margin: 0;
 }
-.oa-root *, .oa-root *::before, .oa-root *::after { box-sizing: border-box; }
+* , *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
 .oa-mono { font-family: 'IBM Plex Mono', monospace; }
 .oa-display { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; }
-
 .oa-wrap { max-width: 1280px; margin: 0 auto; padding: 28px 24px 60px; }
+
+.oa-signin { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.oa-signin-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 40px; max-width: 420px; text-align: center; box-shadow: 0 8px 30px rgba(27,43,34,0.08); }
+.oa-signin-card h1 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 24px; margin: 0 0 10px; }
+.oa-signin-card p { color: var(--ink-soft); font-size: 14px; margin-bottom: 24px; }
+.oa-ms-logo { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; }
+.oa-ms-logo span { display: block; }
 
 .oa-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 14px; border-bottom: 3px solid var(--ink); padding-bottom: 16px; }
 .oa-header-left .oa-eyebrow { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: 0.12em; margin-bottom: 4px; }
-.oa-header-left h1 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 30px; font-weight: 700; margin: 0; letter-spacing: 0.01em; }
+.oa-header-left h1 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 30px; font-weight: 700; margin: 0; }
 .oa-header-left p { margin: 4px 0 0; color: var(--ink-soft); font-size: 13.5px; }
 .oa-header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .oa-profile-chip { font-size: 12px; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 6px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .oa-profile-chip:hover { border-color: var(--accent); color: var(--ink); }
-.oa-btn { font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 14px; border: none; border-radius: 3px; padding: 11px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.08s ease, box-shadow 0.15s ease; }
+.oa-btn { font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 14px; border: none; border-radius: 3px; padding: 11px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
 .oa-btn:active { transform: translateY(1px); }
 .oa-btn-primary { background: var(--accent); color: #fff; box-shadow: 0 2px 0 #145C2E; }
 .oa-btn-primary:hover { background: #1a7a3d; }
@@ -62,10 +61,8 @@
 .oa-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
 .oa-search { flex: 1 1 220px; position: relative; }
 .oa-search input { width: 100%; padding: 9px 12px 9px 32px; border: 1px solid var(--line); border-radius: 4px; font-size: 13.5px; font-family: inherit; background: var(--bg); }
-.oa-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .oa-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-size: 13px; }
 .oa-select { padding: 9px 10px; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; font-family: inherit; background: var(--bg); color: var(--ink); }
-.oa-select:focus { outline: 2px solid var(--accent); }
 .oa-view-toggle { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-left: auto; }
 .oa-view-toggle button { border: none; background: var(--surface); padding: 8px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--ink-soft); }
 .oa-view-toggle button.active { background: var(--ink); color: #fff; }
@@ -73,11 +70,9 @@
 .oa-shared-note { font-size: 12px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; margin-bottom: 16px; }
 .oa-shared-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
 
-/* Reminders panel */
 .oa-reminders { background: var(--surface); border: 1px solid var(--accent); border-left: 4px solid var(--accent); border-radius: 6px; margin-bottom: 20px; overflow: hidden; }
 .oa-reminders-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; cursor: pointer; gap: 10px; }
 .oa-reminders-head-left { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
-.oa-reminders-empty { padding: 12px 16px; font-size: 13px; color: var(--ink-soft); }
 .oa-reminders-body { padding: 4px 16px 14px; border-top: 1px solid var(--line); }
 .oa-rem-group { margin-top: 10px; }
 .oa-rem-group-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); font-weight: 600; margin-bottom: 6px; }
@@ -88,16 +83,14 @@
 .oa-chevron { transition: transform 0.15s ease; font-size: 11px; color: var(--ink-soft); }
 .oa-chevron.open { transform: rotate(90deg); }
 
-/* Empty / loading states */
 .oa-empty { text-align: center; padding: 60px 20px; color: var(--ink-soft); background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; }
 .oa-empty .oa-display { font-size: 18px; color: var(--ink); margin-bottom: 6px; }
 .oa-loading { text-align: center; padding: 60px 20px; color: var(--ink-soft); font-size: 13.5px; }
+.oa-error-box { text-align: center; padding: 40px 20px; color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger); border-radius: 8px; font-size: 13.5px; }
 
-/* Table view */
 .oa-table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; overflow-x: auto; }
 table.oa-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 table.oa-table thead th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); font-weight: 600; padding: 10px 14px; border-bottom: 1.5px solid var(--ink); background: var(--bg); cursor: pointer; user-select: none; white-space: nowrap; }
-table.oa-table thead th:hover { color: var(--ink); }
 table.oa-table tbody tr { border-bottom: 1px solid var(--line); cursor: pointer; }
 table.oa-table tbody tr:hover { background: var(--bg); }
 table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
@@ -106,7 +99,6 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
 .oa-sub-link { color: var(--steel); font-weight: 500; }
 .oa-overdue-flag { color: var(--danger); font-weight: 600; }
 
-/* Badges */
 .oa-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 20px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
 .oa-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .oa-prio-low { background: var(--steel-soft); color: var(--steel); }
@@ -121,18 +113,14 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
 .oa-progress-bar { width: 70px; height: 6px; background: var(--line); border-radius: 4px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
 .oa-progress-fill { height: 100%; background: var(--accent); }
 
-/* Kanban */
 .oa-kanban { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
 .oa-kcol { background: #E4E7EA; border-radius: 8px; padding: 10px; min-height: 120px; }
 .oa-kcol.oa-dragover { outline: 2px dashed var(--accent); outline-offset: -4px; }
 .oa-kcol-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 10px; }
-.oa-kcol-head span.oa-display { font-size: 13px; }
 .oa-kcol-count { font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: var(--surface); border-radius: 10px; padding: 2px 8px; color: var(--ink-soft); }
 
-/* Work-order tag card (signature element) */
-.oa-tag { background: var(--surface); border-radius: 3px; margin-bottom: 10px; cursor: grab; position: relative; box-shadow: 0 1px 2px rgba(30,36,41,0.08); border: 1px solid var(--line); transition: box-shadow 0.15s ease; }
+.oa-tag { background: var(--surface); border-radius: 3px; margin-bottom: 10px; cursor: grab; position: relative; box-shadow: 0 1px 2px rgba(30,36,41,0.08); border: 1px solid var(--line); }
 .oa-tag:hover { box-shadow: 0 3px 8px rgba(30,36,41,0.15); }
-.oa-tag:active { cursor: grabbing; }
 .oa-tag-hole { position: absolute; left: 10px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--line); }
 .oa-tag-body { padding: 12px 12px 12px 30px; }
 .oa-tag-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
@@ -140,11 +128,8 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
 .oa-stamp { font-family: 'Oswald', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.06em; padding: 2px 7px; border-radius: 2px; border: 1.5px solid currentColor; transform: rotate(-4deg); text-transform: uppercase; flex-shrink: 0; }
 .oa-tag-title { font-weight: 600; font-size: 13.5px; margin: 6px 0 4px; line-height: 1.3; }
 .oa-tag-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 11.5px; color: var(--ink-soft); }
-.oa-tag-due.oa-overdue-flag { color: var(--danger); }
 .oa-tag-perf { border-top: 1px dashed var(--line); margin-top: 10px; }
-.oa-tag-attach { font-size: 11px; color: var(--ink-soft); display: flex; align-items: center; gap: 4px; margin-top: 6px; }
 
-/* Modal */
 .oa-overlay { position: fixed; inset: 0; background: rgba(30,36,41,0.55); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; overflow-y: auto; }
 .oa-modal { background: var(--surface); border-radius: 8px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; padding: 24px; margin: auto; }
 .oa-modal.oa-modal-wide { max-width: 780px; }
@@ -152,11 +137,9 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
 .oa-modal-head h2 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 19px; margin: 0; }
 .oa-modal-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-soft); text-transform: none; letter-spacing: 0; font-family: 'IBM Plex Sans', sans-serif; }
 .oa-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--ink-soft); line-height: 1; padding: 4px; }
-.oa-close:hover { color: var(--ink); }
 .oa-field { margin-bottom: 14px; }
 .oa-field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-soft); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.03em; }
 .oa-field input, .oa-field textarea, .oa-field select { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; font-family: inherit; background: var(--bg); color: var(--ink); }
-.oa-field input:focus, .oa-field textarea:focus, .oa-field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .oa-field textarea { resize: vertical; min-height: 64px; }
 .oa-field-hint { font-size: 11.5px; color: var(--ink-soft); margin-top: 4px; }
 .oa-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -164,26 +147,17 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
 .oa-range-wrap { display: flex; align-items: center; gap: 10px; }
 .oa-range-wrap input[type=range] { flex: 1; accent-color: var(--accent); }
 .oa-range-val { font-family: 'IBM Plex Mono', monospace; font-size: 13px; width: 40px; text-align: right; }
-.oa-attach-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.oa-attach-thumb { position: relative; width: 60px; height: 60px; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
-.oa-attach-thumb img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
-.oa-attach-remove { position: absolute; top: 1px; right: 1px; background: rgba(30,36,41,0.75); color: #fff; border: none; width: 16px; height: 16px; border-radius: 50%; font-size: 10px; cursor: pointer; line-height: 1; }
-.oa-file-btn { display: inline-block; padding: 8px 14px; border: 1.5px dashed var(--line); border-radius: 4px; font-size: 12.5px; color: var(--ink-soft); cursor: pointer; text-align: center; }
-.oa-file-btn:hover { border-color: var(--accent); color: var(--accent); }
 .oa-modal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .oa-modal-footer-right { display: flex; gap: 8px; }
 .oa-meta-line { font-size: 11px; color: var(--ink-soft); }
 
-/* Comment logs (réalisation / efficacité) */
 .oa-clog { margin-top: 6px; margin-bottom: 10px; }
 .oa-clog-entry { background: var(--bg); border-radius: 4px; padding: 8px 10px; margin-bottom: 6px; font-size: 12.5px; }
 .oa-clog-entry-meta { color: var(--ink-soft); font-size: 11px; margin-bottom: 3px; }
 .oa-clog-empty { font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
 .oa-clog-add { display: flex; gap: 8px; align-items: flex-start; }
 .oa-clog-add textarea { flex: 1; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; font-family: inherit; font-size: 13px; background: var(--surface); resize: vertical; }
-.oa-clog-add button { flex-shrink: 0; }
 
-/* List management modal */
 .oa-list-mgr { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .oa-list-mgr-col h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 13px; margin: 0 0 8px; color: var(--ink-soft); }
 .oa-list-mgr-item { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 4px; padding: 7px 10px; margin-bottom: 6px; font-size: 13px; }
@@ -191,15 +165,12 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
 .oa-list-mgr-add { display: flex; gap: 6px; margin-top: 8px; }
 .oa-list-mgr-add input { flex: 1; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; font-family: inherit; background: var(--surface); }
 
-/* Sub-actions section in modal */
 .oa-subsection { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 14px; margin-bottom: 14px; }
 .oa-subsection-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .oa-subsection-head span { font-size: 12px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.03em; }
 .oa-sub-item { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 4px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; font-size: 13px; }
 .oa-sub-item:hover { background: var(--steel-soft); }
-.oa-sub-item-title { display: flex; align-items: center; gap: 8px; }
 
-/* Audits: templates grid */
 .oa-tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 .oa-tpl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
 .oa-tpl-card-cat { font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -210,183 +181,283 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
 .oa-icon-btn { background: none; border: none; cursor: pointer; font-size: 14px; color: var(--ink-soft); padding: 4px; }
 .oa-icon-btn:hover { color: var(--ink); }
 
-/* Question builder */
 .oa-qrow { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
 .oa-qrow input[type=text] { flex: 1; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; font-family: inherit; background: var(--bg); }
 .oa-qrow select { padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); font-family: inherit; font-size: 12.5px; }
 .oa-qrow button { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 15px; padding: 4px; }
 
-/* Audit run form */
 .oa-qcard { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 14px; margin-bottom: 12px; }
 .oa-qcard-title { font-weight: 600; font-size: 13.5px; margin-bottom: 10px; }
 .oa-radio-group { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .oa-radio-opt { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 20px; font-size: 12.5px; cursor: pointer; background: var(--surface); }
-.oa-radio-opt input { accent-color: var(--accent); }
 .oa-radio-opt.oa-radio-conforme.checked { border-color: var(--success); background: var(--success-soft); color: var(--success); }
 .oa-radio-opt.oa-radio-nonconforme.checked { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
 .oa-radio-opt.oa-radio-na.checked { border-color: var(--ink-soft); background: #EDEFF1; }
 .oa-nc-checkbox { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--danger); font-weight: 600; margin-top: 8px; }
-.oa-nc-checkbox input { accent-color: var(--danger); }
 .oa-score-row { display: flex; gap: 6px; margin-bottom: 10px; }
 .oa-score-opt { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 13px; }
 .oa-score-opt.checked { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-/* Audit list table reuses .oa-table-wrap / .oa-table */
 .oa-nc-count { font-weight: 600; color: var(--danger); }
 .oa-nc-count.oa-nc-zero { color: var(--ink-soft); font-weight: 400; }
-
-/* Proposal cards */
 .oa-prop-card { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; background: var(--bg); }
 .oa-prop-card-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
 .oa-prop-card-head input[type=checkbox] { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
 .oa-prop-card-q { font-size: 11.5px; color: var(--ink-soft); font-style: italic; margin-bottom: 8px; }
 
-/* Lightbox */
-.oa-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 1100; padding: 30px; cursor: zoom-out; }
-.oa-lightbox img { max-width: 100%; max-height: 100%; border-radius: 4px; }
-
-/* Toast */
-.oa-toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 5px; font-size: 13.5px; z-index: 1200; box-shadow: 0 4px 14px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 8px; }
+.oa-toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 5px; font-size: 13.5px; z-index: 1200; box-shadow: 0 4px 14px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 8px; max-width: 360px; }
 .oa-toast.oa-toast-error { background: var(--danger); }
 
 @media (max-width: 900px) {
   .oa-kpis, .oa-kpis.oa-kpis-4 { grid-template-columns: repeat(2, 1fr); }
   .oa-kanban { grid-template-columns: 1fr; }
   .oa-row2, .oa-row3 { grid-template-columns: 1fr; }
-  table.oa-table { font-size: 12.5px; }
-  .oa-td-title { max-width: 140px; }
   .oa-header { flex-direction: column; align-items: flex-start; }
   .oa-header-right { align-items: flex-start; }
 }
 </style>
-
+</head>
+<body>
 <div class="oa-root" id="oaRoot">
-  <div class="oa-wrap">
-    <div class="oa-header">
-      <div class="oa-header-left">
-        <div class="oa-eyebrow">Suivi d'atelier</div>
-        <h1>Plan d'action — Usine</h1>
-        <p>Actions, sous-actions et audits qualité au même endroit.</p>
-      </div>
-      <div class="oa-header-right">
-        <div class="oa-profile-chip" id="oaProfileChip">👤 Définir qui vous êtes</div>
-        <div style="display:flex; gap:8px;">
-          <button class="oa-btn oa-btn-ghost oa-btn-sm" id="oaManageListsBtn">⚙ Listes (responsables / zones)</button>
-          <button class="oa-btn oa-btn-primary" id="oaNewBtn">+ Nouvelle action</button>
-        </div>
-      </div>
+
+  <div class="oa-signin" id="oaSignInScreen">
+    <div class="oa-signin-card">
+      <h1>Plan d'action — Usine</h1>
+      <p>Connectez-vous avec votre compte Microsoft Ardo pour accéder au plan d'action, aux audits et aux données partagées de l'équipe.</p>
+      <button class="oa-btn oa-btn-primary" id="oaSignInBtn" style="width:100%; justify-content:center;">Se connecter avec Microsoft</button>
+      <div id="oaSignInStatus" style="margin-top:14px; font-size:12.5px; color:var(--ink-soft);"></div>
     </div>
+  </div>
 
-    <div class="oa-tabs">
-      <button class="oa-tab active" id="oaTabPlanBtn" data-tab="plan">Plan d'action</button>
-      <button class="oa-tab" id="oaTabAuditsBtn" data-tab="audits">Audits<span class="oa-tab-badge" id="oaAuditBadge" style="display:none"></span></button>
-    </div>
-
-    <div class="oa-shared-note"><span class="oa-shared-dot"></span> Données partagées : toute personne ayant accès à cette application peut voir et modifier ces actions et audits.</div>
-
-    <div id="oaTabPlan">
-      <div class="oa-reminders" id="oaReminders" style="display:none"></div>
-      <div class="oa-kpis" id="oaKpis"></div>
-
-      <div class="oa-toolbar">
-        <div class="oa-search">
-          <span class="oa-search-icon">🔎</span>
-          <input type="text" id="oaSearch" placeholder="Rechercher un titre, une zone, un responsable…" />
+  <div id="oaApp" style="display:none">
+    <div class="oa-wrap">
+      <div class="oa-header">
+        <div class="oa-header-left">
+          <div class="oa-eyebrow">Suivi d'atelier</div>
+          <h1>Plan d'action — Usine</h1>
+          <p>Actions, sous-actions et audits qualité — données stockées dans votre Excel Online.</p>
         </div>
-        <select class="oa-select" id="oaFilterStatus">
-          <option value="all">Tous les statuts</option>
-          <option value="todo">À faire</option>
-          <option value="inprogress">En cours</option>
-          <option value="blocked">Bloqué</option>
-          <option value="done">Terminé</option>
-        </select>
-        <select class="oa-select" id="oaFilterPriority">
-          <option value="all">Toutes priorités</option>
-          <option value="critical">Critique</option>
-          <option value="high">Haute</option>
-          <option value="normal">Normale</option>
-          <option value="low">Basse</option>
-        </select>
-        <select class="oa-select" id="oaFilterResponsible">
-          <option value="all">Tous les responsables</option>
-        </select>
-        <select class="oa-select" id="oaFilterType">
-          <option value="all">Actions + sous-actions</option>
-          <option value="main">Actions principales</option>
-          <option value="sub">Sous-actions</option>
-        </select>
-        <div class="oa-view-toggle">
-          <button id="oaViewTableBtn" class="active">Tableau</button>
-          <button id="oaViewKanbanBtn">Kanban</button>
+        <div class="oa-header-right">
+          <div class="oa-profile-chip" id="oaProfileChip">👤 …</div>
+          <div style="display:flex; gap:8px;">
+            <button class="oa-btn oa-btn-ghost oa-btn-sm" id="oaManageListsBtn">⚙ Listes (responsables / zones)</button>
+            <button class="oa-btn oa-btn-primary" id="oaNewBtn">+ Nouvelle action</button>
+          </div>
         </div>
       </div>
 
-      <div id="oaContent"></div>
-    </div>
-
-    <div id="oaTabAudits" style="display:none">
-      <div class="oa-kpis oa-kpis-4" id="oaAuditKpis"></div>
-      <div class="oa-toolbar">
-        <div class="oa-view-toggle">
-          <button id="oaAuditsListBtn" class="active">Audits réalisés</button>
-          <button id="oaTemplatesListBtn">Modèles</button>
-        </div>
-        <div style="margin-left:auto; display:flex; gap:8px;">
-          <button class="oa-btn oa-btn-ghost oa-btn-sm" id="oaNewTemplateBtn">+ Nouveau modèle</button>
-          <button class="oa-btn oa-btn-primary oa-btn-sm" id="oaNewAuditBtn">+ Nouvel audit</button>
-        </div>
+      <div class="oa-tabs">
+        <button class="oa-tab active" id="oaTabPlanBtn" data-tab="plan">Plan d'action</button>
+        <button class="oa-tab" id="oaTabAuditsBtn" data-tab="audits">Audits<span class="oa-tab-badge" id="oaAuditBadge" style="display:none"></span></button>
       </div>
-      <div id="oaAuditsContent"></div>
+
+      <div class="oa-shared-note"><span class="oa-shared-dot"></span> Données stockées dans le fichier Excel de votre OneDrive — visibles et modifiables par toute personne à qui vous avez partagé ce fichier.</div>
+
+      <div id="oaTabPlan">
+        <div class="oa-reminders" id="oaReminders" style="display:none"></div>
+        <div class="oa-kpis" id="oaKpis"></div>
+        <div class="oa-toolbar">
+          <div class="oa-search"><span class="oa-search-icon">🔎</span><input type="text" id="oaSearch" placeholder="Rechercher un titre, une zone, un responsable…" /></div>
+          <select class="oa-select" id="oaFilterStatus"><option value="all">Tous les statuts</option><option value="todo">À faire</option><option value="inprogress">En cours</option><option value="blocked">Bloqué</option><option value="done">Terminé</option></select>
+          <select class="oa-select" id="oaFilterPriority"><option value="all">Toutes priorités</option><option value="critical">Critique</option><option value="high">Haute</option><option value="normal">Normale</option><option value="low">Basse</option></select>
+          <select class="oa-select" id="oaFilterResponsible"><option value="all">Tous les responsables</option></select>
+          <select class="oa-select" id="oaFilterType"><option value="all">Actions + sous-actions</option><option value="main">Actions principales</option><option value="sub">Sous-actions</option></select>
+          <div class="oa-view-toggle"><button id="oaViewTableBtn" class="active">Tableau</button><button id="oaViewKanbanBtn">Kanban</button></div>
+        </div>
+        <div id="oaContent"></div>
+      </div>
+
+      <div id="oaTabAudits" style="display:none">
+        <div class="oa-kpis oa-kpis-4" id="oaAuditKpis"></div>
+        <div class="oa-toolbar">
+          <div class="oa-view-toggle"><button id="oaAuditsListBtn" class="active">Audits réalisés</button><button id="oaTemplatesListBtn">Modèles</button></div>
+          <div style="margin-left:auto; display:flex; gap:8px;">
+            <button class="oa-btn oa-btn-ghost oa-btn-sm" id="oaNewTemplateBtn">+ Nouveau modèle</button>
+            <button class="oa-btn oa-btn-primary oa-btn-sm" id="oaNewAuditBtn">+ Nouvel audit</button>
+          </div>
+        </div>
+        <div id="oaAuditsContent"></div>
+      </div>
     </div>
   </div>
 </div>
-
 <script>
 (function(){
+  // ================= CONFIGURATION =================
+  const MSAL_CONFIG = {
+    auth: {
+      clientId: "026fa054-3c57-4566-9373-62d0d1d2f3b4",
+      authority: "https://login.microsoftonline.com/7b02d6a9-854c-4ccd-a9cd-0d24a0cef7e1",
+      redirectUri: "https://anais247.github.io/Plan-d-action-LMO/",
+    },
+    cache: { cacheLocation: "localStorage", storeAuthStateInCookie: false },
+  };
+  const GRAPH_SCOPES = ["Files.ReadWrite"];
+  const EXCEL_FILE_PATH = "/Documents/Plan d'action LMO/modele-plan-action-excel-online.xlsx";
+  const GRAPH_BASE = "https://graph.microsoft.com/v1.0";
+
+  const T_ACTIONS = "TableActions";
+  const T_COMMENTS = "TableCommentaires";
+  const T_TEMPLATES = "TableModelesAudit";
+  const T_QUESTIONS = "TableQuestionsAudit";
+  const T_AUDITS = "TableAudits";
+  const T_ANSWERS = "TableReponsesAudit";
+  const T_RESP = "TableListeResponsables";
+  const T_CAT = "TableListeCategories";
+
+  // ================= AUTH =================
+  const msalInstance = new msal.PublicClientApplication(MSAL_CONFIG);
+  let currentAccount = null;
+
+  async function initAuth() {
+    try {
+      await msalInstance.initialize();
+      await msalInstance.handleRedirectPromise();
+      const accounts = msalInstance.getAllAccounts();
+      if (accounts.length > 0) {
+        currentAccount = accounts[0];
+        onSignedIn();
+      }
+    } catch (e) {
+      setSignInStatus("Erreur d'initialisation : " + e.message, true);
+    }
+  }
+  function setSignInStatus(msg, isError) {
+    const el = document.getElementById('oaSignInStatus');
+    el.textContent = msg;
+    el.style.color = isError ? '#C0392B' : '#5C6E63';
+  }
+  async function signIn() {
+    setSignInStatus("Connexion en cours…", false);
+    try {
+      const result = await msalInstance.loginPopup({ scopes: GRAPH_SCOPES });
+      currentAccount = result.account;
+      onSignedIn();
+    } catch (e) {
+      setSignInStatus("Échec de la connexion : " + e.message, true);
+    }
+  }
+  function signOut() {
+    if (!confirm("Se déconnecter ?")) return;
+    msalInstance.logoutPopup({ account: currentAccount }).catch(() => { location.reload(); });
+  }
+  async function getAccessToken() {
+    if (!currentAccount) throw new Error("Non connecté");
+    try {
+      const res = await msalInstance.acquireTokenSilent({ scopes: GRAPH_SCOPES, account: currentAccount });
+      return res.accessToken;
+    } catch (e) {
+      const res = await msalInstance.acquireTokenPopup({ scopes: GRAPH_SCOPES });
+      return res.accessToken;
+    }
+  }
+  function onSignedIn() {
+    document.getElementById('oaSignInScreen').style.display = 'none';
+    document.getElementById('oaApp').style.display = 'block';
+    profile.name = currentAccount.name || currentAccount.username || "";
+    updateProfileChip();
+    loadAll();
+  }
+
+  // ================= GRAPH / EXCEL HELPERS =================
+  function excelUrl(suffix) {
+    const encodedPath = EXCEL_FILE_PATH.split('/').map(encodeURIComponent).join('/');
+    return `${GRAPH_BASE}/me/drive/root:${encodedPath}:/workbook/${suffix}`;
+  }
+  async function graphFetch(suffix, method, body) {
+    const token = await getAccessToken();
+    const res = await fetch(excelUrl(suffix), {
+      method: method || 'GET',
+      headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`Erreur Microsoft Graph (${res.status}) : ${errText.slice(0,200)}`);
+    }
+    if (res.status === 204) return null;
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+  }
+  async function getTableRows(tableName) {
+    const data = await graphFetch(`tables('${tableName}')/rows`);
+    return (data.value || []).map(r => r.values[0]);
+  }
+  async function addTableRow(tableName, rowArray) {
+    await graphFetch(`tables('${tableName}')/rows/add`, 'POST', { values: [rowArray] });
+  }
+  async function findRowIndexById(tableName, id) {
+    const rows = await getTableRows(tableName);
+    return rows.findIndex(r => String(r[0]) === String(id));
+  }
+  async function updateTableRowById(tableName, id, rowArray) {
+    const idx = await findRowIndexById(tableName, id);
+    if (idx === -1) { await addTableRow(tableName, rowArray); return; }
+    await graphFetch(`tables('${tableName}')/rows/itemAt(index=${idx})`, 'PATCH', { values: [rowArray] });
+  }
+  async function deleteTableRowById(tableName, id) {
+    const idx = await findRowIndexById(tableName, id);
+    if (idx === -1) return;
+    await graphFetch(`tables('${tableName}')/rows/itemAt(index=${idx})/delete`, 'POST');
+  }
+  async function deleteRowsWhere(tableName, colIndex, value) {
+    const rows = await getTableRows(tableName);
+    const toDelete = rows.map((r,i) => ({ r, i })).filter(x => String(x.r[colIndex]) === String(value)).sort((a,b) => b.i - a.i);
+    for (const { i } of toDelete) { await graphFetch(`tables('${tableName}')/rows/itemAt(index=${i})/delete`, 'POST'); }
+  }
+  async function getSimpleList(tableName) {
+    const rows = await getTableRows(tableName);
+    return rows.map(r => r[0]).filter(Boolean);
+  }
+  async function addSimpleListValue(tableName, value) { await addTableRow(tableName, [value]); }
+  async function deleteSimpleListValue(tableName, value) {
+    const rows = await getTableRows(tableName);
+    const idx = rows.findIndex(r => r[0] === value);
+    if (idx === -1) return;
+    await graphFetch(`tables('${tableName}')/rows/itemAt(index=${idx})/delete`, 'POST');
+  }
+  function excelDateToISO(v) {
+    if (v === undefined || v === null || v === '') return '';
+    if (typeof v === 'number') { return new Date(Math.round((v - 25569) * 86400 * 1000)).toISOString().slice(0,10); }
+    return String(v).slice(0,10);
+  }
+  function excelDateTimeToMs(v) {
+    if (!v) return Date.now();
+    if (typeof v === 'number') { return Math.round((v - 25569) * 86400 * 1000); }
+    const t = Date.parse(v);
+    return isNaN(t) ? Date.now() : t;
+  }
+
+  // ================= STATE =================
   const STATUS_LABELS = { todo: 'À faire', inprogress: 'En cours', blocked: 'Bloqué', done: 'Terminé' };
   const PRIORITY_LABELS = { low: 'Basse', normal: 'Normale', high: 'Haute', critical: 'Critique' };
   const PRIORITY_STAMP = { low: 'B', normal: 'N', high: 'H', critical: 'URGENT' };
   const STATUS_ORDER = ['todo','inprogress','blocked','done'];
   const EFFECTIVENESS_LABELS = { not_evaluated: "Non évaluée", effective: "Efficace", partial: "Partiellement efficace", not_effective: "Non efficace" };
 
-  let actions = [];
-  let templates = [];
-  let audits = [];
+  let actions = [], templates = [], audits = [];
   let profile = { name: '' };
-  let listResponsibles = [];
-  let listCategories = [];
-  let loaded = false;
-  let loadError = false;
-  let currentTab = 'plan';
-  let auditsSubView = 'list';
-  let view = 'table';
-  let sortKey = 'dueDate';
-  let sortDir = 'asc';
+  let listResponsibles = [], listCategories = [];
+  let loaded = false, loadError = false, loadErrorMsg = '';
+  let currentTab = 'plan', auditsSubView = 'list', view = 'table';
+  let sortKey = 'dueDate', sortDir = 'asc';
   let filters = { search: '', status: 'all', priority: 'all', responsible: 'all', type: 'all' };
   let remindersExpanded = false;
-  let pendingAttachments = [];
-  let pendingCompletionComments = [];
-  let pendingEffectivenessComments = [];
-  let templateQuestions = [];
-  let runAnswers = [];
+  let pendingCompletionComments = [], pendingEffectivenessComments = [];
+  let templateQuestions = [], runAnswers = [];
 
   const $ = (sel) => document.querySelector(sel);
-  const contentEl = $('#oaContent');
-  const kpisEl = $('#oaKpis');
-  const auditsContentEl = $('#oaAuditsContent');
-  const auditKpisEl = $('#oaAuditKpis');
+  const contentEl = () => $('#oaContent');
+  const kpisEl = () => $('#oaKpis');
+  const auditsContentEl = () => $('#oaAuditsContent');
+  const auditKpisEl = () => $('#oaAuditKpis');
 
-  function escapeHtml(str) {
-    return String(str || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
+  function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function uid(prefix) { return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2,7); }
   function todayISO() { return new Date().toISOString().slice(0,10); }
   function isOverdue(a) { return a.dueDate && a.dueDate < todayISO() && a.status !== 'done'; }
-  function fmtDate(iso) {
-    if (!iso) return '—';
-    const [y,m,d] = iso.split('-');
-    return `${d}/${m}/${y}`;
-  }
+  function fmtDate(iso) { if (!iso) return '—'; const [y,m,d] = iso.split('-'); return `${d}/${m}/${y}`; }
+  function fmtDateTime(ts) { return new Date(ts).toLocaleString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }); }
   function showToast(msg, isError) {
     const existing = document.querySelector('.oa-toast');
     if (existing) existing.remove();
@@ -394,114 +465,111 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     t.className = 'oa-toast' + (isError ? ' oa-toast-error' : '');
     t.textContent = msg;
     document.body.appendChild(t);
-    setTimeout(() => t.remove(), 3000);
-  }
-  function compressImage(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const maxDim = 800;
-          let { width, height } = img;
-          if (width > height && width > maxDim) { height = height * (maxDim / width); width = maxDim; }
-          else if (height > maxDim) { width = width * (maxDim / height); height = maxDim; }
-          const canvas = document.createElement('canvas');
-          canvas.width = width; canvas.height = height;
-          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', 0.65));
-        };
-        img.onerror = reject;
-        img.src = e.target.result;
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
+    setTimeout(() => t.remove(), 4000);
   }
 
-  // ---------- Storage layer ----------
+  // ================= MAPPING Excel <-> objets =================
+  function actionToRow(a) {
+    return [a.id, a.parentId || '', a.title, a.description || '', a.category || '', a.responsible || '', a.traceability || '',
+      a.dueDate || '', a.priority, a.status, a.progress || 0, a.effectivenessStatus || 'not_evaluated', a.effectivenessDate || '',
+      a.sourceAuditId || '', a.sourceQuestionId || '', new Date(a.createdAt).toISOString(), new Date(a.updatedAt).toISOString()];
+  }
+  function rowToAction(r) {
+    return { id: r[0], parentId: r[1] || null, title: r[2] || '', description: r[3] || '', category: r[4] || '', responsible: r[5] || '',
+      traceability: r[6] || '', dueDate: excelDateToISO(r[7]), priority: r[8] || 'normal', status: r[9] || 'todo', progress: Number(r[10]) || 0,
+      effectivenessStatus: r[11] || 'not_evaluated', effectivenessDate: excelDateToISO(r[12]), sourceAuditId: r[13] || null, sourceQuestionId: r[14] || null,
+      createdAt: excelDateTimeToMs(r[15]), updatedAt: excelDateTimeToMs(r[16]), completionComments: [], effectivenessComments: [] };
+  }
+  function rowToComment(r) { return { id: r[0], actionId: r[1], type: r[2], author: r[3] || '', text: r[4] || '', createdAt: excelDateTimeToMs(r[5]) }; }
+  function rowToQuestion(r) { return { id: r[0], templateId: r[1], text: r[2] || '', type: r[3] || 'checklist' }; }
+  function rowToTemplate(r, questions) { return { id: r[0], name: r[1] || '', category: r[2] || '', description: r[3] || '', questions: questions.filter(q => q.templateId === r[0]) }; }
+  function rowToAnswer(r) { return { id: r[0], auditId: r[1], questionId: r[2], questionText: r[3] || '', type: r[4] || 'checklist', value: r[5] != null ? String(r[5]) : '', comment: r[6] || '', nonConformity: r[7] === true || r[7] === 'TRUE' || r[7] === 'VRAI', actionCreated: r[8] === true || r[8] === 'TRUE' || r[8] === 'VRAI' }; }
+  function rowToAudit(r, answers, tpls) {
+    const tpl = tpls.find(t => t.id === r[1]);
+    return { id: r[0], templateId: r[1], templateName: tpl ? tpl.name : (r[2] || ''), title: r[2] || '', auditor: r[3] || '', location: r[4] || '',
+      date: excelDateToISO(r[5]), status: r[6] || 'draft', answers: answers.filter(a => a.auditId === r[0]) };
+  }
+
+  // ================= LOAD / SAVE =================
   async function loadAll() {
+    loaded = false; loadError = false; render();
     try {
-      const [actionIdsRes, tplIdsRes, auditIdsRes, profileRes, respRes, catRes] = await Promise.all([
-        safeGet('action-ids', true), safeGet('audit-template-ids', true), safeGet('audit-ids', true), safeGet('my-profile', false),
-        safeGet('list-responsibles', true), safeGet('list-categories', true)
+      const [actionRows, commentRows, tplRows, qRows, auditRows, ansRows, respList, catList] = await Promise.all([
+        getTableRows(T_ACTIONS), getTableRows(T_COMMENTS), getTableRows(T_TEMPLATES), getTableRows(T_QUESTIONS),
+        getTableRows(T_AUDITS), getTableRows(T_ANSWERS), getSimpleList(T_RESP), getSimpleList(T_CAT),
       ]);
-      const actionIds = actionIdsRes ? JSON.parse(actionIdsRes.value) : [];
-      const tplIds = tplIdsRes ? JSON.parse(tplIdsRes.value) : [];
-      const auditIds = auditIdsRes ? JSON.parse(auditIdsRes.value) : [];
-      profile = profileRes ? JSON.parse(profileRes.value) : { name: '' };
-      listResponsibles = respRes ? JSON.parse(respRes.value) : [];
-      listCategories = catRes ? JSON.parse(catRes.value) : [];
-
-      const [actionResults, tplResults, auditResults] = await Promise.all([
-        Promise.all(actionIds.map(id => safeGet('action:' + id, true))),
-        Promise.all(tplIds.map(id => safeGet('audit-template:' + id, true))),
-        Promise.all(auditIds.map(id => safeGet('audit:' + id, true))),
-      ]);
-      actions = actionResults.filter(Boolean).map(r => JSON.parse(r.value));
-      templates = tplResults.filter(Boolean).map(r => JSON.parse(r.value));
-      audits = auditResults.filter(Boolean).map(r => JSON.parse(r.value));
-
-      // Migration douce : anciennes actions en texte libre -> amorcer les listes si vides
-      if (listResponsibles.length === 0) {
-        listResponsibles = [...new Set(actions.map(a => a.responsible).filter(Boolean))].sort();
-        if (listResponsibles.length) await persistListResponsibles();
-      }
-      if (listCategories.length === 0) {
-        listCategories = [...new Set(actions.map(a => a.category).filter(Boolean))].sort();
-        if (listCategories.length) await persistListCategories();
-      }
-      // Rétro-compatibilité : compléter les champs ajoutés depuis la première version
+      actions = actionRows.map(rowToAction);
+      const comments = commentRows.map(rowToComment);
       actions.forEach(a => {
-        if (a.traceability === undefined) a.traceability = '';
-        if (!a.completionComments) a.completionComments = [];
-        if (!a.effectivenessComments) a.effectivenessComments = [];
-        if (!a.effectivenessStatus) a.effectivenessStatus = 'not_evaluated';
-        if (a.effectivenessDate === undefined) a.effectivenessDate = '';
+        a.completionComments = comments.filter(c => c.actionId === a.id && c.type === 'realisation');
+        a.effectivenessComments = comments.filter(c => c.actionId === a.id && c.type === 'efficacite');
       });
-
+      const questions = qRows.map(rowToQuestion);
+      templates = tplRows.map(r => rowToTemplate(r, questions));
+      const answers = ansRows.map(rowToAnswer);
+      audits = auditRows.map(r => rowToAudit(r, answers, templates));
+      listResponsibles = [...new Set(respList)].sort();
+      listCategories = [...new Set(catList)].sort();
       loaded = true; loadError = false;
     } catch (e) {
-      loadError = true; loaded = true;
+      console.error(e);
+      loaded = true; loadError = true; loadErrorMsg = e.message || String(e);
     }
     render();
   }
-  async function safeGet(key, shared) {
-    try { return await window.storage.get(key, shared); } catch (e) { return null; }
+
+  async function persistActionRemote(a, isNew) {
+    const row = actionToRow(a);
+    if (isNew) await addTableRow(T_ACTIONS, row); else await updateTableRowById(T_ACTIONS, a.id, row);
   }
-  async function persistListResponsibles() { await window.storage.set('list-responsibles', JSON.stringify(listResponsibles), true); }
-  async function persistListCategories() { await window.storage.set('list-categories', JSON.stringify(listCategories), true); }
+  async function deleteActionRemote(id) {
+    await deleteTableRowById(T_ACTIONS, id);
+    await deleteRowsWhere(T_COMMENTS, 1, id);
+    actions = actions.filter(a => a.id !== id);
+  }
+  async function addCommentRemote(actionId, type, text) {
+    const c = { id: uid('c'), actionId, type, author: profile.name || '', text, createdAt: Date.now() };
+    await addTableRow(T_COMMENTS, [c.id, c.actionId, c.type, c.author, c.text, new Date(c.createdAt).toISOString()]);
+    return c;
+  }
+  async function persistTemplateRemote(t, isNew) {
+    const row = [t.id, t.name, t.category, t.description];
+    if (isNew) await addTableRow(T_TEMPLATES, row); else await updateTableRowById(T_TEMPLATES, t.id, row);
+    await deleteRowsWhere(T_QUESTIONS, 1, t.id);
+    for (const q of t.questions) { await addTableRow(T_QUESTIONS, [q.id, t.id, q.text, q.type]); }
+  }
+  async function deleteTemplateRemote(id) {
+    await deleteTableRowById(T_TEMPLATES, id);
+    await deleteRowsWhere(T_QUESTIONS, 1, id);
+    templates = templates.filter(t => t.id !== id);
+  }
+  async function persistAuditRemote(a, isNew) {
+    const row = [a.id, a.templateId, a.title, a.auditor, a.location, a.date, a.status];
+    if (isNew) await addTableRow(T_AUDITS, row); else await updateTableRowById(T_AUDITS, a.id, row);
+    await deleteRowsWhere(T_ANSWERS, 1, a.id);
+    for (const ans of a.answers) {
+      await addTableRow(T_ANSWERS, [ans.id, a.id, ans.questionId, ans.questionText, ans.type, ans.value, ans.comment, !!ans.nonConformity, !!ans.actionCreated]);
+    }
+  }
+  async function deleteAuditRemote(id) {
+    await deleteTableRowById(T_AUDITS, id);
+    await deleteRowsWhere(T_ANSWERS, 1, id);
+    audits = audits.filter(a => a.id !== id);
+  }
   async function addToResponsibleList(value) {
     const v = value.trim();
     if (!v || listResponsibles.includes(v)) return;
+    await addSimpleListValue(T_RESP, v);
     listResponsibles.push(v); listResponsibles.sort();
-    await persistListResponsibles();
   }
   async function addToCategoryList(value) {
     const v = value.trim();
     if (!v || listCategories.includes(v)) return;
+    await addSimpleListValue(T_CAT, v);
     listCategories.push(v); listCategories.sort();
-    await persistListCategories();
   }
-  async function persistActionIds() { await window.storage.set('action-ids', JSON.stringify(actions.map(a => a.id)), true); }
-  async function saveAction(a) { await window.storage.set('action:' + a.id, JSON.stringify(a), true); }
-  async function deleteActionRemote(id) {
-    await window.storage.delete('action:' + id, true);
-    actions = actions.filter(a => a.id !== id);
-    await persistActionIds();
-  }
-  async function persistTemplateIds() { await window.storage.set('audit-template-ids', JSON.stringify(templates.map(t => t.id)), true); }
-  async function saveTemplate(t) { await window.storage.set('audit-template:' + t.id, JSON.stringify(t), true); }
-  async function deleteTemplateRemote(id) {
-    await window.storage.delete('audit-template:' + id, true);
-    templates = templates.filter(t => t.id !== id);
-    await persistTemplateIds();
-  }
-  async function persistAuditIds() { await window.storage.set('audit-ids', JSON.stringify(audits.map(a => a.id)), true); }
-  async function saveAudit(a) { await window.storage.set('audit:' + a.id, JSON.stringify(a), true); }
-  async function saveProfile() { await window.storage.set('my-profile', JSON.stringify(profile), false); }
 
-  // ---------- Derived: actions ----------
+  // ================= Derived: actions =================
   function computeDisplayIds() {
     const topLevel = actions.filter(a => !a.parentId).sort((x,y) => x.createdAt - y.createdAt);
     topLevel.forEach((a,i) => { a.displayId = 'OA-' + String(i+1).padStart(4,'0'); });
@@ -511,11 +579,7 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     });
     actions.filter(a => a.parentId && !actions.find(p => p.id === a.parentId)).forEach((a,i) => { a.displayId = a.displayId || ('OA-ORPH-' + (i+1)); });
   }
-  function getParentTitle(a) {
-    if (!a.parentId) return null;
-    const p = actions.find(x => x.id === a.parentId);
-    return p ? p.title : null;
-  }
+  function getParentTitle(a) { if (!a.parentId) return null; const p = actions.find(x => x.id === a.parentId); return p ? p.title : null; }
   function getFiltered() {
     const s = filters.search.trim().toLowerCase();
     return actions.filter(a => {
@@ -524,10 +588,7 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
       if (filters.responsible !== 'all' && a.responsible !== filters.responsible) return false;
       if (filters.type === 'main' && a.parentId) return false;
       if (filters.type === 'sub' && !a.parentId) return false;
-      if (s) {
-        const hay = (a.title + ' ' + a.category + ' ' + a.responsible + ' ' + a.description).toLowerCase();
-        if (!hay.includes(s)) return false;
-      }
+      if (s) { const hay = (a.title + ' ' + a.category + ' ' + a.responsible + ' ' + a.description).toLowerCase(); if (!hay.includes(s)) return false; }
       return true;
     });
   }
@@ -535,10 +596,7 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     const arr = [...list];
     arr.sort((a, b) => {
       let va = a[sortKey], vb = b[sortKey];
-      if (sortKey === 'priority') {
-        const order = { critical: 0, high: 1, normal: 2, low: 3 };
-        va = order[a.priority]; vb = order[b.priority];
-      }
+      if (sortKey === 'priority') { const order = { critical: 0, high: 1, normal: 2, low: 3 }; va = order[a.priority]; vb = order[b.priority]; }
       if (va === undefined || va === null || va === '') va = sortDir === 'asc' ? '\uffff' : '';
       if (vb === undefined || vb === null || vb === '') vb = sortDir === 'asc' ? '\uffff' : '';
       if (va < vb) return sortDir === 'asc' ? -1 : 1;
@@ -550,12 +608,11 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
   function updateResponsibleOptions() {
     const sel = $('#oaFilterResponsible');
     const current = sel.value;
-    const names = [...new Set(actions.map(a => a.responsible).filter(Boolean))].sort();
-    sel.innerHTML = '<option value="all">Tous les responsables</option>' + names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
-    sel.value = names.includes(current) ? current : 'all';
+    sel.innerHTML = '<option value="all">Tous les responsables</option>' + listResponsibles.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+    sel.value = listResponsibles.includes(current) ? current : 'all';
   }
 
-  // ---------- Reminders ----------
+  // ================= Reminders =================
   function getReminders() {
     const in7 = new Date(); in7.setDate(in7.getDate() + 7);
     const in7ISO = in7.toISOString().slice(0,10);
@@ -564,9 +621,7 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     const upcoming = actions.filter(a => a.dueDate && a.dueDate >= todayISO() && a.dueDate <= in7ISO && a.status !== 'done');
     const newOnes = actions.filter(a => a.createdAt >= cutoffNew).sort((a,b) => b.createdAt - a.createdAt);
     const mineSet = new Set();
-    if (profile.name) {
-      [...overdue, ...upcoming].forEach(a => { if (a.responsible && a.responsible.toLowerCase() === profile.name.toLowerCase()) mineSet.add(a.id); });
-    }
+    if (profile.name) { [...overdue, ...upcoming].forEach(a => { if (a.responsible && a.responsible.toLowerCase() === profile.name.toLowerCase()) mineSet.add(a.id); }); }
     return { overdue, upcoming, newOnes, mine: [...mineSet].map(id => actions.find(a => a.id === id)) };
   }
   function renderRemindersPanel() {
@@ -577,10 +632,7 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     box.style.display = 'block';
     function itemRow(a, extra) {
       const mineFlag = profile.name && a.responsible && a.responsible.toLowerCase() === profile.name.toLowerCase();
-      return `<div class="oa-rem-item ${mineFlag ? 'oa-rem-mine' : ''}" data-id="${a.id}">
-        <span>${escapeHtml(a.title)} <span class="oa-rem-item-sub">— ${escapeHtml(a.responsible) || 'non assigné'}</span></span>
-        <span class="oa-mono oa-rem-item-sub">${extra}</span>
-      </div>`;
+      return `<div class="oa-rem-item ${mineFlag ? 'oa-rem-mine' : ''}" data-id="${a.id}"><span>${escapeHtml(a.title)} <span class="oa-rem-item-sub">— ${escapeHtml(a.responsible) || 'non assigné'}</span></span><span class="oa-mono oa-rem-item-sub">${extra}</span></div>`;
     }
     const bodyHtml = `
       ${mine.length ? `<div class="oa-rem-group"><div class="oa-rem-group-title">Vous concernant</div>${mine.map(a => itemRow(a, fmtDate(a.dueDate))).join('')}</div>` : ''}
@@ -588,48 +640,34 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
       ${upcoming.length ? `<div class="oa-rem-group"><div class="oa-rem-group-title">Échéance dans les 7 jours (${upcoming.length})</div>${upcoming.slice(0,8).map(a => itemRow(a, fmtDate(a.dueDate))).join('')}</div>` : ''}
       ${newOnes.length ? `<div class="oa-rem-group"><div class="oa-rem-group-title">Créées récemment (${newOnes.length})</div>${newOnes.slice(0,8).map(a => itemRow(a, 'nouveau')).join('')}</div>` : ''}
     `;
-    box.innerHTML = `
-      <div class="oa-reminders-head" id="oaRemHead">
-        <div class="oa-reminders-head-left">🔔 ${totalCount} rappel${totalCount>1?'s':''} — ${overdue.length} en retard, ${upcoming.length} à venir, ${newOnes.length} nouvelle${newOnes.length>1?'s':''}</div>
-        <span class="oa-chevron ${remindersExpanded ? 'open' : ''}">▸</span>
-      </div>
-      ${remindersExpanded ? `<div class="oa-reminders-body">${bodyHtml}</div>` : ''}
-    `;
+    box.innerHTML = `<div class="oa-reminders-head" id="oaRemHead"><div class="oa-reminders-head-left">🔔 ${totalCount} rappel${totalCount>1?'s':''} — ${overdue.length} en retard, ${upcoming.length} à venir, ${newOnes.length} nouvelle${newOnes.length>1?'s':''}</div><span class="oa-chevron ${remindersExpanded ? 'open' : ''}">▸</span></div>${remindersExpanded ? `<div class="oa-reminders-body">${bodyHtml}</div>` : ''}`;
     $('#oaRemHead').addEventListener('click', () => { remindersExpanded = !remindersExpanded; renderRemindersPanel(); });
     box.querySelectorAll('.oa-rem-item').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openActionModal(el.dataset.id); }));
   }
 
-  // ---------- Rendering: Plan tab ----------
+  // ================= Plan tab rendering =================
   function renderKpis() {
     const total = actions.length;
     const overdue = actions.filter(isOverdue).length;
     const inProgress = actions.filter(a => a.status === 'inprogress').length;
     const done = actions.filter(a => a.status === 'done').length;
     const avgProgress = total ? Math.round(actions.reduce((s,a) => s + (a.progress||0), 0) / total) : 0;
-    kpisEl.innerHTML = `
+    kpisEl().innerHTML = `
       <div class="oa-kpi" style="--kpi-color: var(--ink)"><div class="oa-kpi-label">Actions totales</div><div class="oa-kpi-value">${total}</div></div>
       <div class="oa-kpi" style="--kpi-color: var(--danger)"><div class="oa-kpi-label">En retard</div><div class="oa-kpi-value">${overdue}</div></div>
       <div class="oa-kpi" style="--kpi-color: var(--steel)"><div class="oa-kpi-label">En cours</div><div class="oa-kpi-value">${inProgress}</div></div>
       <div class="oa-kpi" style="--kpi-color: var(--success)"><div class="oa-kpi-label">Terminées</div><div class="oa-kpi-value">${done}</div></div>
-      <div class="oa-kpi" style="--kpi-color: var(--accent)"><div class="oa-kpi-label">Avancement moyen</div><div class="oa-kpi-value">${avgProgress}%</div></div>
-    `;
+      <div class="oa-kpi" style="--kpi-color: var(--accent)"><div class="oa-kpi-label">Avancement moyen</div><div class="oa-kpi-value">${avgProgress}%</div></div>`;
   }
   function badgePriority(p) { return `<span class="oa-badge oa-prio-${p}"><span class="oa-badge-dot"></span>${PRIORITY_LABELS[p]}</span>`; }
   function badgeStatus(s) { return `<span class="oa-badge oa-status-${s}"><span class="oa-badge-dot"></span>${STATUS_LABELS[s]}</span>`; }
-  function renderEmpty() {
-    return `<div class="oa-empty">
-      <div class="oa-display">Aucune action pour le moment</div>
-      <p>Créez la première action du plan pour commencer le suivi.</p>
-      <button class="oa-btn oa-btn-primary" style="margin-top:12px" onclick="document.getElementById('oaNewBtn').click()">+ Nouvelle action</button>
-    </div>`;
-  }
+  function renderEmpty() { return `<div class="oa-empty"><div class="oa-display">Aucune action pour le moment</div><p>Créez la première action du plan pour commencer le suivi.</p><button class="oa-btn oa-btn-primary" style="margin-top:12px" onclick="document.getElementById('oaNewBtn').click()">+ Nouvelle action</button></div>`; }
   function renderTable(list) {
     if (list.length === 0) return renderEmpty();
     const arrow = (key) => sortKey === key ? (sortDir === 'asc' ? ' ▲' : ' ▼') : '';
     const rows = list.map(a => {
       const parentTitle = getParentTitle(a);
-      return `
-      <tr data-id="${a.id}" class="oa-row-open">
+      return `<tr data-id="${a.id}" class="oa-row-open">
         <td class="oa-mono" style="color:var(--ink-soft); font-size:11.5px;">${a.displayId}</td>
         <td class="oa-td-title">${escapeHtml(a.title)}
           ${a.category ? `<div class="oa-td-sub">${escapeHtml(a.category)}</div>` : ''}
@@ -642,120 +680,75 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
         <td>${badgePriority(a.priority)}</td>
         <td>${badgeStatus(a.status)}</td>
         <td><span class="oa-progress-bar"><span class="oa-progress-fill" style="width:${a.progress||0}%"></span></span><span class="oa-mono" style="font-size:12px;">${a.progress||0}%</span></td>
-        <td class="oa-mono" style="font-size:12px; color:var(--ink-soft);">${(a.attachments||[]).length ? '📎 ' + a.attachments.length : ''}</td>
-      </tr>
-    `;}).join('');
-    return `
-      <div class="oa-table-wrap">
-        <table class="oa-table">
-          <thead>
-            <tr>
-              <th data-sort="displayId">Réf.</th>
-              <th data-sort="title">Action${arrow('title')}</th>
-              <th data-sort="responsible">Responsable${arrow('responsible')}</th>
-              <th data-sort="dueDate">Échéance${arrow('dueDate')}</th>
-              <th data-sort="priority">Priorité${arrow('priority')}</th>
-              <th data-sort="status">Statut${arrow('status')}</th>
-              <th>Avancement</th>
-              <th>Pièces jointes</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-    `;
+      </tr>`;
+    }).join('');
+    return `<div class="oa-table-wrap"><table class="oa-table"><thead><tr>
+        <th data-sort="displayId">Réf.</th><th data-sort="title">Action${arrow('title')}</th><th data-sort="responsible">Responsable${arrow('responsible')}</th>
+        <th data-sort="dueDate">Échéance${arrow('dueDate')}</th><th data-sort="priority">Priorité${arrow('priority')}</th><th data-sort="status">Statut${arrow('status')}</th><th>Avancement</th>
+      </tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   function renderTagCard(a) {
     const parentTitle = getParentTitle(a);
-    return `
-      <div class="oa-tag" draggable="true" data-id="${a.id}">
-        <div class="oa-tag-hole"></div>
-        <div class="oa-tag-body">
-          <div class="oa-tag-top">
-            <span class="oa-tag-id">${a.displayId}</span>
-            <span class="oa-stamp oa-prio-${a.priority}" style="color: var(--${a.priority === 'low' ? 'steel' : a.priority === 'normal' ? 'ink-soft' : a.priority === 'high' ? 'warning' : 'danger'})">${PRIORITY_STAMP[a.priority]}</span>
-          </div>
-          <div class="oa-tag-title">${escapeHtml(a.title)}</div>
-          ${a.category ? `<div style="font-size:11.5px; color:var(--ink-soft);">${escapeHtml(a.category)}</div>` : ''}
-          ${parentTitle ? `<div style="font-size:11px; color:var(--steel);">↳ sous-action de : ${escapeHtml(parentTitle)}</div>` : ''}
-          <div class="oa-tag-meta">
-            <span>${escapeHtml(a.responsible) || 'Non assigné'}</span>
-            <span class="oa-mono ${isOverdue(a) ? 'oa-tag-due oa-overdue-flag' : ''}">${fmtDate(a.dueDate)}</span>
-          </div>
-          <div class="oa-tag-perf">
-            <div style="display:flex; align-items:center; gap:6px; margin-top:8px;">
-              <span class="oa-progress-bar" style="width:100%;"><span class="oa-progress-fill" style="width:${a.progress||0}%"></span></span>
-              <span class="oa-mono" style="font-size:11px; flex-shrink:0;">${a.progress||0}%</span>
-            </div>
-            ${(a.attachments||[]).length ? `<div class="oa-tag-attach">📎 ${a.attachments.length} pièce(s) jointe(s)</div>` : ''}
-          </div>
-        </div>
-      </div>
-    `;
+    return `<div class="oa-tag" draggable="true" data-id="${a.id}">
+      <div class="oa-tag-hole"></div>
+      <div class="oa-tag-body">
+        <div class="oa-tag-top"><span class="oa-tag-id">${a.displayId}</span><span class="oa-stamp oa-prio-${a.priority}" style="color: var(--${a.priority === 'low' ? 'steel' : a.priority === 'normal' ? 'ink-soft' : a.priority === 'high' ? 'warning' : 'danger'})">${PRIORITY_STAMP[a.priority]}</span></div>
+        <div class="oa-tag-title">${escapeHtml(a.title)}</div>
+        ${a.category ? `<div style="font-size:11.5px; color:var(--ink-soft);">${escapeHtml(a.category)}</div>` : ''}
+        ${parentTitle ? `<div style="font-size:11px; color:var(--steel);">↳ sous-action de : ${escapeHtml(parentTitle)}</div>` : ''}
+        <div class="oa-tag-meta"><span>${escapeHtml(a.responsible) || 'Non assigné'}</span><span class="oa-mono ${isOverdue(a) ? 'oa-overdue-flag' : ''}">${fmtDate(a.dueDate)}</span></div>
+        <div class="oa-tag-perf"><div style="display:flex; align-items:center; gap:6px; margin-top:8px;"><span class="oa-progress-bar" style="width:100%;"><span class="oa-progress-fill" style="width:${a.progress||0}%"></span></span><span class="oa-mono" style="font-size:11px; flex-shrink:0;">${a.progress||0}%</span></div></div>
+      </div></div>`;
   }
   function renderKanban(list) {
     if (list.length === 0) return renderEmpty();
     const cols = STATUS_ORDER.map(st => {
       const items = list.filter(a => a.status === st);
-      return `
-        <div class="oa-kcol" data-status="${st}">
-          <div class="oa-kcol-head"><span class="oa-display">${STATUS_LABELS[st]}</span><span class="oa-kcol-count">${items.length}</span></div>
-          <div class="oa-kcol-body">${items.map(renderTagCard).join('')}</div>
-        </div>
-      `;
+      return `<div class="oa-kcol" data-status="${st}"><div class="oa-kcol-head"><span class="oa-display">${STATUS_LABELS[st]}</span><span class="oa-kcol-count">${items.length}</span></div><div class="oa-kcol-body">${items.map(renderTagCard).join('')}</div></div>`;
     }).join('');
     return `<div class="oa-kanban">${cols}</div>`;
   }
   function renderPlanTab() {
-    renderKpis();
-    updateResponsibleOptions();
-    renderRemindersPanel();
-    if (!loaded) { contentEl.innerHTML = `<div class="oa-loading">Chargement du plan d'action…</div>`; return; }
-    if (loadError) {
-      contentEl.innerHTML = `<div class="oa-empty"><div class="oa-display">Impossible de charger les données</div><p>Vérifiez la connexion et réessayez.</p><button class="oa-btn oa-btn-ghost" style="margin-top:10px" id="oaRetryBtn">Réessayer</button></div>`;
-      $('#oaRetryBtn').onclick = loadAll;
-      return;
-    }
+    renderKpis(); updateResponsibleOptions(); renderRemindersPanel();
+    if (!loaded) { contentEl().innerHTML = `<div class="oa-loading">Chargement du plan d'action…</div>`; return; }
+    if (loadError) { contentEl().innerHTML = `<div class="oa-error-box">Impossible de charger les données depuis Excel.<br>${escapeHtml(loadErrorMsg)}<br><button class="oa-btn oa-btn-ghost oa-btn-sm" id="oaRetryBtn" style="margin-top:10px;">Réessayer</button></div>`; $('#oaRetryBtn').onclick = loadAll; return; }
     computeDisplayIds();
     let list = getFiltered();
     list = view === 'table' ? getSorted(list) : list;
-    contentEl.innerHTML = view === 'table' ? renderTable(list) : renderKanban(list);
+    contentEl().innerHTML = view === 'table' ? renderTable(list) : renderKanban(list);
     if (view === 'table') {
-      contentEl.querySelectorAll('.oa-row-open').forEach(row => row.addEventListener('click', () => openActionModal(row.dataset.id)));
-      contentEl.querySelectorAll('th[data-sort]').forEach(th => th.addEventListener('click', () => {
-        const key = th.dataset.sort;
-        if (sortKey === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc'; else { sortKey = key; sortDir = 'asc'; }
-        renderPlanTab();
-      }));
+      contentEl().querySelectorAll('.oa-row-open').forEach(row => row.addEventListener('click', () => openActionModal(row.dataset.id)));
+      contentEl().querySelectorAll('th[data-sort]').forEach(th => th.addEventListener('click', () => { const key = th.dataset.sort; if (sortKey === key) sortDir = sortDir === 'asc' ? 'desc' : 'asc'; else { sortKey = key; sortDir = 'asc'; } renderPlanTab(); }));
     } else {
-      contentEl.querySelectorAll('.oa-tag').forEach(card => {
+      contentEl().querySelectorAll('.oa-tag').forEach(card => {
         card.addEventListener('click', () => openActionModal(card.dataset.id));
         card.addEventListener('dragstart', (e) => { e.dataTransfer.setData('text/plain', card.dataset.id); setTimeout(() => card.style.opacity = '0.4', 0); });
         card.addEventListener('dragend', () => { card.style.opacity = '1'; });
       });
-      contentEl.querySelectorAll('.oa-kcol').forEach(col => {
+      contentEl().querySelectorAll('.oa-kcol').forEach(col => {
         col.addEventListener('dragover', (e) => { e.preventDefault(); col.classList.add('oa-dragover'); });
         col.addEventListener('dragleave', () => col.classList.remove('oa-dragover'));
         col.addEventListener('drop', async (e) => {
           e.preventDefault(); col.classList.remove('oa-dragover');
-          const id = e.dataTransfer.getData('text/plain');
-          const newStatus = col.dataset.status;
+          const id = e.dataTransfer.getData('text/plain'); const newStatus = col.dataset.status;
           const a = actions.find(x => x.id === id);
           if (a && a.status !== newStatus) {
-            a.status = newStatus; if (newStatus === 'done') a.progress = 100; a.updatedAt = Date.now();
+            const prev = a.status; a.status = newStatus; if (newStatus === 'done') a.progress = 100; a.updatedAt = Date.now();
             renderPlanTab();
-            try { await saveAction(a); showToast('Statut mis à jour'); } catch (err) { showToast("Échec de l'enregistrement", true); }
+            try { await persistActionRemote(a, false); showToast('Statut mis à jour'); }
+            catch (err) { a.status = prev; showToast("Échec de l'enregistrement : " + err.message, true); renderPlanTab(); }
           }
         });
       });
     }
   }
 
-  // ---------- Action modal ----------
+  // ================= Action modal =================
   function blankAction(presetParentId) {
-    return { id: uid('a'), title: '', description: '', category: '', responsible: '', traceability: '', dueDate: '', priority: 'normal', status: 'todo', progress: 0, attachments: [], completionComments: [], effectivenessComments: [], effectivenessStatus: 'not_evaluated', effectivenessDate: '', parentId: presetParentId || null, sourceAuditId: null, sourceQuestionId: null, createdAt: Date.now(), updatedAt: Date.now() };
+    return { id: uid('a'), title: '', description: '', category: '', responsible: '', traceability: '', dueDate: '', priority: 'normal', status: 'todo', progress: 0,
+      completionComments: [], effectivenessComments: [], effectivenessStatus: 'not_evaluated', effectivenessDate: '', parentId: presetParentId || null,
+      sourceAuditId: null, sourceQuestionId: null, createdAt: Date.now(), updatedAt: Date.now() };
   }
-  function fmtDateTime(ts) { return new Date(ts).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
   function selectOptionsHtml(list, currentValue, placeholderLabel) {
     const opts = [...list];
     if (currentValue && !opts.includes(currentValue)) opts.push(currentValue);
@@ -765,9 +758,9 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     return html;
   }
   function openActionModal(id, presetParentId, presetTitle) {
+    const isNewAction = !id;
     const action = id ? actions.find(a => a.id === id) : blankAction(presetParentId);
-    if (presetTitle && !id) action.title = presetTitle;
-    pendingAttachments = [...(action.attachments || [])];
+    if (presetTitle && isNewAction) action.title = presetTitle;
     pendingCompletionComments = [...(action.completionComments || [])];
     pendingEffectivenessComments = [...(action.effectivenessComments || [])];
     const isSub = !!action.parentId;
@@ -776,124 +769,76 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     const children = id ? actions.filter(a => a.parentId === id) : [];
 
     const overlay = document.createElement('div');
-    overlay.className = 'oa-overlay';
-    overlay.id = 'oaOverlay';
-    overlay.innerHTML = `
-      <div class="oa-modal">
-        <div class="oa-modal-head">
-          <div><h2>${id ? "Modifier l'action" : 'Nouvelle action'}</h2>${parent ? `<p>Sous-action de : ${escapeHtml(parent.title)}</p>` : ''}</div>
-          <button class="oa-close" id="oaModalClose">✕</button>
-        </div>
-        <div class="oa-field"><label>Titre de l'action</label><input type="text" id="fTitle" value="${escapeHtml(action.title)}" placeholder="Ex : Remplacer le joint de la vanne V12" /></div>
-        <div class="oa-field"><label>Description</label><textarea id="fDesc" placeholder="Détails, cause, contexte…">${escapeHtml(action.description)}</textarea></div>
-        <div class="oa-row2">
-          <div class="oa-field"><label>Zone / catégorie</label><select id="fCategory">${selectOptionsHtml(listCategories, action.category, 'Aucune')}</select></div>
-          <div class="oa-field"><label>Responsable</label><select id="fResponsible">${selectOptionsHtml(listResponsibles, action.responsible, 'Non assigné')}</select></div>
-        </div>
-        <div class="oa-field"><label>Traçabilité (optionnel)</label><input type="text" id="fTraceability" value="${escapeHtml(action.traceability)}" placeholder="N° de lot, référence produit, code traçabilité…" /></div>
-        <div class="oa-field">
-          <label>Action parente (optionnel)</label>
-          ${presetParentId && !id ? `<input type="text" value="${escapeHtml(parent ? parent.title : '')}" disabled />` : `
-          <select id="fParent">
-            <option value="">Aucune — action principale</option>
-            ${eligibleParents.map(p => `<option value="${p.id}" ${action.parentId===p.id?'selected':''}>${escapeHtml(p.title)}</option>`).join('')}
-          </select>`}
-          <div class="oa-field-hint">Rattachez cette action à une action principale si elle sert à l'atteindre.</div>
-        </div>
-        <div class="oa-row3">
-          <div class="oa-field"><label>Échéance</label><input type="date" id="fDueDate" value="${action.dueDate || ''}" /></div>
-          <div class="oa-field"><label>Priorité</label><select id="fPriority">${Object.entries(PRIORITY_LABELS).map(([k,v]) => `<option value="${k}" ${action.priority===k?'selected':''}>${v}</option>`).join('')}</select></div>
-          <div class="oa-field"><label>Statut</label><select id="fStatus">${Object.entries(STATUS_LABELS).map(([k,v]) => `<option value="${k}" ${action.status===k?'selected':''}>${v}</option>`).join('')}</select></div>
-        </div>
-        <div class="oa-field"><label>Avancement</label><div class="oa-range-wrap"><input type="range" id="fProgress" min="0" max="100" step="5" value="${action.progress||0}" /><span class="oa-range-val" id="fProgressVal">${action.progress||0}%</span></div></div>
-        <div class="oa-field">
-          <label>Pièces jointes (photos)</label>
-          <label class="oa-file-btn" id="fFileBtn">📷 Ajouter une photo<input type="file" id="fFileInput" accept="image/*" multiple style="display:none" /></label>
-          <div class="oa-attach-list" id="fAttachList"></div>
-        </div>
-
-        <div class="oa-subsection">
-          <div class="oa-subsection-head"><span>Suivi de réalisation</span></div>
-          <div class="oa-clog" id="fCompletionLog"></div>
-          <div class="oa-clog-add">
-            <textarea id="fCompletionInput" placeholder="Ajouter un commentaire sur l'avancement / la réalisation…"></textarea>
-            <button class="oa-btn oa-btn-ghost oa-btn-sm" id="fCompletionAddBtn">Ajouter</button>
-          </div>
-        </div>
-
-        <div class="oa-subsection">
-          <div class="oa-subsection-head"><span>Validation de l'efficacité</span></div>
-          <div class="oa-row2">
-            <div class="oa-field"><label>Statut d'efficacité</label><select id="fEffStatus">${Object.entries(EFFECTIVENESS_LABELS).map(([k,v]) => `<option value="${k}" ${action.effectivenessStatus===k?'selected':''}>${v}</option>`).join('')}</select></div>
-            <div class="oa-field"><label>Date de validation</label><input type="date" id="fEffDate" value="${action.effectivenessDate || ''}" /></div>
-          </div>
-          <div class="oa-clog" id="fEffectivenessLog"></div>
-          <div class="oa-clog-add">
-            <textarea id="fEffectivenessInput" placeholder="Ajouter un commentaire sur la validation de l'efficacité…"></textarea>
-            <button class="oa-btn oa-btn-ghost oa-btn-sm" id="fEffectivenessAddBtn">Ajouter</button>
-          </div>
-        </div>
-
-        ${id && !isSub ? `
-        <div class="oa-subsection">
-          <div class="oa-subsection-head"><span>Sous-actions (${children.length})</span><button class="oa-btn oa-btn-ghost oa-btn-sm" id="fAddSubBtn">+ Ajouter une sous-action</button></div>
-          ${children.length === 0 ? `<div class="oa-field-hint">Aucune sous-action pour l'instant.</div>` : children.map(c => `
-            <div class="oa-sub-item" data-id="${c.id}">
-              <span class="oa-sub-item-title">${badgeStatus(c.status)} ${escapeHtml(c.title)}</span>
-              <span class="oa-mono" style="font-size:11.5px; color:var(--ink-soft);">${c.progress||0}%</span>
-            </div>
-          `).join('')}
-        </div>` : ''}
-        <div class="oa-modal-footer">
-          <div>${id ? `<button class="oa-btn oa-btn-danger oa-btn-sm" id="fDeleteBtn">Supprimer</button>` : '<span></span>'}</div>
-          <div class="oa-modal-footer-right">
-            <button class="oa-btn oa-btn-ghost oa-btn-sm" id="fCancelBtn">Annuler</button>
-            <button class="oa-btn oa-btn-primary oa-btn-sm" id="fSaveBtn">Enregistrer</button>
-          </div>
-        </div>
-        ${id ? `<div class="oa-meta-line" style="margin-top:10px;">Créée le ${new Date(action.createdAt).toLocaleString('fr-FR')} · Mise à jour le ${new Date(action.updatedAt).toLocaleString('fr-FR')}</div>` : ''}
+    overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
+    overlay.innerHTML = `<div class="oa-modal">
+      <div class="oa-modal-head"><div><h2>${id ? "Modifier l'action" : 'Nouvelle action'}</h2>${parent ? `<p>Sous-action de : ${escapeHtml(parent.title)}</p>` : ''}</div><button class="oa-close" id="oaModalClose">✕</button></div>
+      <div class="oa-field"><label>Titre de l'action</label><input type="text" id="fTitle" value="${escapeHtml(action.title)}" placeholder="Ex : Remplacer le joint de la vanne V12" /></div>
+      <div class="oa-field"><label>Description</label><textarea id="fDesc" placeholder="Détails, cause, contexte…">${escapeHtml(action.description)}</textarea></div>
+      <div class="oa-row2">
+        <div class="oa-field"><label>Zone / catégorie</label><select id="fCategory">${selectOptionsHtml(listCategories, action.category, 'Aucune')}</select></div>
+        <div class="oa-field"><label>Responsable</label><select id="fResponsible">${selectOptionsHtml(listResponsibles, action.responsible, 'Non assigné')}</select></div>
       </div>
-    `;
-    document.body.appendChild(overlay);
+      <div class="oa-field"><label>Traçabilité (optionnel)</label><input type="text" id="fTraceability" value="${escapeHtml(action.traceability)}" placeholder="N° de lot, référence produit…" /></div>
+      <div class="oa-field"><label>Action parente (optionnel)</label>
+        ${presetParentId && isNewAction ? `<input type="text" value="${escapeHtml(parent ? parent.title : '')}" disabled />` : `<select id="fParent"><option value="">Aucune — action principale</option>${eligibleParents.map(p => `<option value="${p.id}" ${action.parentId===p.id?'selected':''}>${escapeHtml(p.title)}</option>`).join('')}</select>`}
+      </div>
+      <div class="oa-row3">
+        <div class="oa-field"><label>Échéance</label><input type="date" id="fDueDate" value="${action.dueDate || ''}" /></div>
+        <div class="oa-field"><label>Priorité</label><select id="fPriority">${Object.entries(PRIORITY_LABELS).map(([k,v]) => `<option value="${k}" ${action.priority===k?'selected':''}>${v}</option>`).join('')}</select></div>
+        <div class="oa-field"><label>Statut</label><select id="fStatus">${Object.entries(STATUS_LABELS).map(([k,v]) => `<option value="${k}" ${action.status===k?'selected':''}>${v}</option>`).join('')}</select></div>
+      </div>
+      <div class="oa-field"><label>Avancement</label><div class="oa-range-wrap"><input type="range" id="fProgress" min="0" max="100" step="5" value="${action.progress||0}" /><span class="oa-range-val" id="fProgressVal">${action.progress||0}%</span></div></div>
 
-    function renderAttachList() {
-      const el = $('#fAttachList');
-      el.innerHTML = pendingAttachments.map((src, i) => `<div class="oa-attach-thumb"><img src="${src}" data-idx="${i}" class="oa-attach-view" /><button class="oa-attach-remove" data-idx="${i}">✕</button></div>`).join('');
-      el.querySelectorAll('.oa-attach-view').forEach(img => img.addEventListener('click', () => {
-        const lb = document.createElement('div'); lb.className = 'oa-lightbox'; lb.innerHTML = `<img src="${img.src}" />`;
-        lb.addEventListener('click', () => lb.remove()); document.body.appendChild(lb);
-      }));
-      el.querySelectorAll('.oa-attach-remove').forEach(btn => btn.addEventListener('click', () => { pendingAttachments.splice(Number(btn.dataset.idx), 1); renderAttachList(); }));
-    }
-    renderAttachList();
+      <div class="oa-subsection"><div class="oa-subsection-head"><span>Suivi de réalisation</span></div>
+        <div class="oa-clog" id="fCompletionLog"></div>
+        <div class="oa-clog-add"><textarea id="fCompletionInput" placeholder="Ajouter un commentaire sur l'avancement / la réalisation…"></textarea><button class="oa-btn oa-btn-ghost oa-btn-sm" id="fCompletionAddBtn" ${isNewAction ? 'disabled' : ''}>Ajouter</button></div>
+        ${isNewAction ? `<div class="oa-field-hint">Enregistrez d'abord l'action pour pouvoir ajouter des commentaires.</div>` : ''}
+      </div>
+      <div class="oa-subsection"><div class="oa-subsection-head"><span>Validation de l'efficacité</span></div>
+        <div class="oa-row2">
+          <div class="oa-field"><label>Statut d'efficacité</label><select id="fEffStatus">${Object.entries(EFFECTIVENESS_LABELS).map(([k,v]) => `<option value="${k}" ${action.effectivenessStatus===k?'selected':''}>${v}</option>`).join('')}</select></div>
+          <div class="oa-field"><label>Date de validation</label><input type="date" id="fEffDate" value="${action.effectivenessDate || ''}" /></div>
+        </div>
+        <div class="oa-clog" id="fEffectivenessLog"></div>
+        <div class="oa-clog-add"><textarea id="fEffectivenessInput" placeholder="Ajouter un commentaire sur la validation de l'efficacité…"></textarea><button class="oa-btn oa-btn-ghost oa-btn-sm" id="fEffectivenessAddBtn" ${isNewAction ? 'disabled' : ''}>Ajouter</button></div>
+      </div>
+
+      ${id && !isSub ? `<div class="oa-subsection"><div class="oa-subsection-head"><span>Sous-actions (${children.length})</span><button class="oa-btn oa-btn-ghost oa-btn-sm" id="fAddSubBtn">+ Ajouter une sous-action</button></div>
+        ${children.length === 0 ? `<div class="oa-field-hint">Aucune sous-action pour l'instant.</div>` : children.map(c => `<div class="oa-sub-item" data-id="${c.id}"><span>${badgeStatus(c.status)} ${escapeHtml(c.title)}</span><span class="oa-mono" style="font-size:11.5px; color:var(--ink-soft);">${c.progress||0}%</span></div>`).join('')}
+      </div>` : ''}
+
+      <div class="oa-modal-footer">
+        <div>${id ? `<button class="oa-btn oa-btn-danger oa-btn-sm" id="fDeleteBtn">Supprimer</button>` : '<span></span>'}</div>
+        <div class="oa-modal-footer-right"><button class="oa-btn oa-btn-ghost oa-btn-sm" id="fCancelBtn">Annuler</button><button class="oa-btn oa-btn-primary oa-btn-sm" id="fSaveBtn">Enregistrer</button></div>
+      </div>
+      ${id ? `<div class="oa-meta-line" style="margin-top:10px;">Créée le ${new Date(action.createdAt).toLocaleString('fr-FR')} · Mise à jour le ${new Date(action.updatedAt).toLocaleString('fr-FR')}</div>` : ''}
+    </div>`;
+    document.body.appendChild(overlay);
 
     function renderCommentLog(containerSel, list) {
       const el = $(containerSel);
       if (list.length === 0) { el.innerHTML = `<div class="oa-clog-empty">Aucun commentaire pour l'instant.</div>`; return; }
-      el.innerHTML = [...list].sort((a,b) => b.createdAt - a.createdAt).map(c => `
-        <div class="oa-clog-entry">
-          <div class="oa-clog-entry-meta">${escapeHtml(c.author) || 'Anonyme'} · ${fmtDateTime(c.createdAt)}</div>
-          <div>${escapeHtml(c.text)}</div>
-        </div>
-      `).join('');
+      el.innerHTML = [...list].sort((a,b) => b.createdAt - a.createdAt).map(c => `<div class="oa-clog-entry"><div class="oa-clog-entry-meta">${escapeHtml(c.author) || 'Anonyme'} · ${fmtDateTime(c.createdAt)}</div><div>${escapeHtml(c.text)}</div></div>`).join('');
     }
     renderCommentLog('#fCompletionLog', pendingCompletionComments);
     renderCommentLog('#fEffectivenessLog', pendingEffectivenessComments);
 
-    $('#fCompletionAddBtn').addEventListener('click', () => {
-      const val = $('#fCompletionInput').value.trim();
-      if (!val) return;
-      pendingCompletionComments.push({ id: uid('c'), text: val, author: profile.name || '', createdAt: Date.now() });
-      $('#fCompletionInput').value = '';
-      renderCommentLog('#fCompletionLog', pendingCompletionComments);
-    });
-    $('#fEffectivenessAddBtn').addEventListener('click', () => {
-      const val = $('#fEffectivenessInput').value.trim();
-      if (!val) return;
-      pendingEffectivenessComments.push({ id: uid('c'), text: val, author: profile.name || '', createdAt: Date.now() });
-      $('#fEffectivenessInput').value = '';
-      renderCommentLog('#fEffectivenessLog', pendingEffectivenessComments);
-    });
+    if (!isNewAction) {
+      $('#fCompletionAddBtn').addEventListener('click', async () => {
+        const val = $('#fCompletionInput').value.trim(); if (!val) return;
+        const btn = $('#fCompletionAddBtn'); btn.disabled = true;
+        try { const c = await addCommentRemote(action.id, 'realisation', val); pendingCompletionComments.push(c); action.completionComments.push(c); $('#fCompletionInput').value = ''; renderCommentLog('#fCompletionLog', pendingCompletionComments); showToast('Commentaire ajouté'); }
+        catch (e) { showToast("Échec de l'ajout : " + e.message, true); }
+        btn.disabled = false;
+      });
+      $('#fEffectivenessAddBtn').addEventListener('click', async () => {
+        const val = $('#fEffectivenessInput').value.trim(); if (!val) return;
+        const btn = $('#fEffectivenessAddBtn'); btn.disabled = true;
+        try { const c = await addCommentRemote(action.id, 'efficacite', val); pendingEffectivenessComments.push(c); action.effectivenessComments.push(c); $('#fEffectivenessInput').value = ''; renderCommentLog('#fEffectivenessLog', pendingEffectivenessComments); showToast('Commentaire ajouté'); }
+        catch (e) { showToast("Échec de l'ajout : " + e.message, true); }
+        btn.disabled = false;
+      });
+    }
 
     function wireAddableSelect(selectEl, currentValue, onAdd) {
       selectEl.addEventListener('change', async () => {
@@ -902,12 +847,10 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
         if (newVal === null || !newVal.trim()) { selectEl.value = currentValue || ''; return; }
         try {
           await onAdd(newVal.trim());
-          const opt = document.createElement('option');
-          opt.value = newVal.trim(); opt.textContent = newVal.trim();
-          selectEl.insertBefore(opt, selectEl.lastElementChild);
-          selectEl.value = newVal.trim();
+          const opt = document.createElement('option'); opt.value = newVal.trim(); opt.textContent = newVal.trim();
+          selectEl.insertBefore(opt, selectEl.lastElementChild); selectEl.value = newVal.trim();
           showToast('Valeur ajoutée à la liste');
-        } catch (e) { showToast("Échec de l'ajout à la liste", true); selectEl.value = currentValue || ''; }
+        } catch (e) { showToast("Échec de l'ajout à la liste : " + e.message, true); selectEl.value = currentValue || ''; }
       });
     }
     wireAddableSelect($('#fCategory'), action.category, addToCategoryList);
@@ -917,12 +860,6 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     $('#oaModalClose').addEventListener('click', closeModal);
     $('#fCancelBtn').addEventListener('click', closeModal);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
-    $('#fFileInput').addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files).slice(0, 4 - pendingAttachments.length);
-      if (files.length === 0 && e.target.files.length > 0) { showToast('Maximum 4 pièces jointes par action', true); return; }
-      for (const f of files) { try { pendingAttachments.push(await compressImage(f)); } catch (err) { showToast("Impossible de traiter l'image", true); } }
-      renderAttachList(); e.target.value = '';
-    });
     if (id && !isSub && $('#fAddSubBtn')) {
       $('#fAddSubBtn').addEventListener('click', () => { closeModal(); openActionModal(null, id); });
       overlay.querySelectorAll('.oa-sub-item').forEach(el => el.addEventListener('click', () => { closeModal(); openActionModal(el.dataset.id); }));
@@ -932,60 +869,37 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
         const kids = actions.filter(a => a.parentId === id);
         const msg = kids.length ? `Supprimer cette action et ses ${kids.length} sous-action(s) ?` : 'Supprimer définitivement cette action ?';
         if (!confirm(msg)) return;
-        try {
-          for (const k of kids) await deleteActionRemote(k.id);
-          await deleteActionRemote(id);
-          showToast('Action supprimée'); closeModal(); renderPlanTab();
-        } catch (err) { showToast('Échec de la suppression', true); }
+        const btn = $('#fDeleteBtn'); btn.disabled = true;
+        try { for (const k of kids) await deleteActionRemote(k.id); await deleteActionRemote(id); showToast('Action supprimée'); closeModal(); renderPlanTab(); }
+        catch (e) { showToast('Échec de la suppression : ' + e.message, true); btn.disabled = false; }
       });
     }
     $('#fSaveBtn').addEventListener('click', async () => {
       const title = $('#fTitle').value.trim();
       if (!title) { showToast('Le titre est obligatoire', true); $('#fTitle').focus(); return; }
       const parentSelect = $('#fParent');
-      const updated = {
-        ...action, title,
+      const updated = { ...action, title,
         description: $('#fDesc').value.trim(),
         category: $('#fCategory').value === '__add__' ? action.category : $('#fCategory').value,
         responsible: $('#fResponsible').value === '__add__' ? action.responsible : $('#fResponsible').value,
         traceability: $('#fTraceability').value.trim(),
-        parentId: presetParentId && !id ? presetParentId : (parentSelect ? (parentSelect.value || null) : action.parentId),
-        dueDate: $('#fDueDate').value,
-        priority: $('#fPriority').value,
-        status: $('#fStatus').value,
-        progress: Number($('#fProgress').value),
-        attachments: pendingAttachments,
-        completionComments: pendingCompletionComments,
-        effectivenessComments: pendingEffectivenessComments,
-        effectivenessStatus: $('#fEffStatus').value,
-        effectivenessDate: $('#fEffDate').value,
-        updatedAt: Date.now(),
-      };
+        parentId: presetParentId && isNewAction ? presetParentId : (parentSelect ? (parentSelect.value || null) : action.parentId),
+        dueDate: $('#fDueDate').value, priority: $('#fPriority').value, status: $('#fStatus').value, progress: Number($('#fProgress').value),
+        effectivenessStatus: $('#fEffStatus').value, effectivenessDate: $('#fEffDate').value, updatedAt: Date.now() };
       const saveBtn = $('#fSaveBtn'); saveBtn.disabled = true; saveBtn.textContent = 'Enregistrement…';
       try {
-        const isNew = !actions.find(a => a.id === updated.id);
-        if (isNew) actions.push(updated); else actions = actions.map(a => a.id === updated.id ? updated : a);
-        await saveAction(updated);
-        if (isNew) await persistActionIds();
+        if (isNewAction) actions.push(updated); else actions = actions.map(a => a.id === updated.id ? updated : a);
+        await persistActionRemote(updated, isNewAction);
         showToast('Action enregistrée'); closeModal(); renderPlanTab();
-      } catch (err) { showToast("Échec de l'enregistrement", true); saveBtn.disabled = false; saveBtn.textContent = 'Enregistrer'; }
+      } catch (e) { showToast("Échec de l'enregistrement : " + e.message, true); saveBtn.disabled = false; saveBtn.textContent = 'Enregistrer'; }
     });
   }
-  function closeModal() { const o = $('#oaOverlay'); if (o) o.remove(); pendingAttachments = []; pendingCompletionComments = []; pendingEffectivenessComments = []; }
+  function closeModal() { const o = $('#oaOverlay'); if (o) o.remove(); pendingCompletionComments = []; pendingEffectivenessComments = []; }
 
-  // ---------- Profile ----------
-  function updateProfileChip() {
-    $('#oaProfileChip').textContent = profile.name ? `👤 ${profile.name} (modifier)` : '👤 Définir qui vous êtes';
-  }
-  $('#oaProfileChip').addEventListener('click', async () => {
-    const name = prompt("Votre nom (pour recevoir les rappels qui vous concernent) :", profile.name || '');
-    if (name === null) return;
-    profile.name = name.trim();
-    updateProfileChip();
-    try { await saveProfile(); showToast('Profil enregistré'); renderPlanTab(); } catch (e) { showToast('Échec de l\'enregistrement du profil', true); }
-  });
+  function updateProfileChip() { $('#oaProfileChip').textContent = profile.name ? `👤 ${profile.name} (déconnexion)` : '👤 …'; }
+  $('#oaProfileChip').addEventListener('click', signOut);
 
-  // ---------- Tabs ----------
+  // ================= Tabs =================
   function switchTab(tab) {
     currentTab = tab;
     $('#oaTabPlanBtn').classList.toggle('active', tab === 'plan');
@@ -998,19 +912,44 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
   $('#oaTabPlanBtn').addEventListener('click', () => switchTab('plan'));
   $('#oaTabAuditsBtn').addEventListener('click', () => switchTab('audits'));
 
-  // ---------- Audits tab ----------
+  // ================= List management modal =================
+  function openManageListsModal() {
+    const overlay = document.createElement('div'); overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
+    overlay.innerHTML = `<div class="oa-modal">
+      <div class="oa-modal-head"><div><h2>Gérer les listes</h2><p>Ces valeurs alimentent les menus déroulants "Responsable" et "Zone / catégorie".</p></div><button class="oa-close" id="oaModalClose">✕</button></div>
+      <div class="oa-list-mgr">
+        <div class="oa-list-mgr-col"><h3>Responsables</h3><div id="mResp"></div><div class="oa-list-mgr-add"><input type="text" id="mRespInput" placeholder="Nouveau responsable" /><button class="oa-btn oa-btn-ghost oa-btn-sm" id="mRespAdd">Ajouter</button></div></div>
+        <div class="oa-list-mgr-col"><h3>Zones / catégories</h3><div id="mCat"></div><div class="oa-list-mgr-add"><input type="text" id="mCatInput" placeholder="Nouvelle zone / catégorie" /><button class="oa-btn oa-btn-ghost oa-btn-sm" id="mCatAdd">Ajouter</button></div></div>
+      </div>
+      <div class="oa-modal-footer"><div></div><div class="oa-modal-footer-right"><button class="oa-btn oa-btn-ghost oa-btn-sm" id="mCloseBtn">Fermer</button></div></div>
+    </div>`;
+    document.body.appendChild(overlay);
+    function renderLists() {
+      $('#mResp').innerHTML = listResponsibles.length ? listResponsibles.map(v => `<div class="oa-list-mgr-item"><span>${escapeHtml(v)}</span><button data-val="${escapeHtml(v)}" data-role="delResp">Retirer</button></div>`).join('') : `<div class="oa-clog-empty">Aucune valeur pour l'instant.</div>`;
+      $('#mCat').innerHTML = listCategories.length ? listCategories.map(v => `<div class="oa-list-mgr-item"><span>${escapeHtml(v)}</span><button data-val="${escapeHtml(v)}" data-role="delCat">Retirer</button></div>`).join('') : `<div class="oa-clog-empty">Aucune valeur pour l'instant.</div>`;
+      $('#mResp').querySelectorAll('[data-role="delResp"]').forEach(btn => btn.addEventListener('click', async () => { try { await deleteSimpleListValue(T_RESP, btn.dataset.val); listResponsibles = listResponsibles.filter(v => v !== btn.dataset.val); renderLists(); } catch (e) { showToast('Échec : ' + e.message, true); } }));
+      $('#mCat').querySelectorAll('[data-role="delCat"]').forEach(btn => btn.addEventListener('click', async () => { try { await deleteSimpleListValue(T_CAT, btn.dataset.val); listCategories = listCategories.filter(v => v !== btn.dataset.val); renderLists(); } catch (e) { showToast('Échec : ' + e.message, true); } }));
+    }
+    renderLists();
+    $('#mRespAdd').addEventListener('click', async () => { const v = $('#mRespInput').value.trim(); if (!v) return; try { await addToResponsibleList(v); $('#mRespInput').value = ''; renderLists(); } catch (e) { showToast("Échec de l'ajout : " + e.message, true); } });
+    $('#mCatAdd').addEventListener('click', async () => { const v = $('#mCatInput').value.trim(); if (!v) return; try { await addToCategoryList(v); $('#mCatInput').value = ''; renderLists(); } catch (e) { showToast("Échec de l'ajout : " + e.message, true); } });
+    $('#oaModalClose').addEventListener('click', () => { closeModal(); renderPlanTab(); });
+    $('#mCloseBtn').addEventListener('click', () => { closeModal(); renderPlanTab(); });
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) { closeModal(); renderPlanTab(); } });
+  }
+  $('#oaManageListsBtn').addEventListener('click', openManageListsModal);
+
+  // ================= Audits tab =================
   function openNCCount(audit) { return audit.answers.filter(ans => ans.nonConformity).length; }
   function openUnconvertedNCCount(audit) { return audit.answers.filter(ans => ans.nonConformity && !ans.actionCreated).length; }
   function renderAuditKpis() {
-    const totalAudits = audits.length;
-    const completed = audits.filter(a => a.status === 'completed').length;
+    const totalAudits = audits.length, completed = audits.filter(a => a.status === 'completed').length;
     const openNC = audits.reduce((s,a) => s + openUnconvertedNCCount(a), 0);
-    auditKpisEl.innerHTML = `
+    auditKpisEl().innerHTML = `
       <div class="oa-kpi" style="--kpi-color: var(--ink)"><div class="oa-kpi-label">Audits réalisés</div><div class="oa-kpi-value">${totalAudits}</div></div>
       <div class="oa-kpi" style="--kpi-color: var(--success)"><div class="oa-kpi-label">Audits terminés</div><div class="oa-kpi-value">${completed}</div></div>
       <div class="oa-kpi" style="--kpi-color: var(--danger)"><div class="oa-kpi-label">Non-conformités sans action</div><div class="oa-kpi-value">${openNC}</div></div>
-      <div class="oa-kpi" style="--kpi-color: var(--steel)"><div class="oa-kpi-label">Modèles d'audit</div><div class="oa-kpi-value">${templates.length}</div></div>
-    `;
+      <div class="oa-kpi" style="--kpi-color: var(--steel)"><div class="oa-kpi-label">Modèles d'audit</div><div class="oa-kpi-value">${templates.length}</div></div>`;
     const badge = $('#oaAuditBadge');
     if (openNC > 0) { badge.style.display = 'inline'; badge.textContent = openNC; } else { badge.style.display = 'none'; }
   }
@@ -1020,7 +959,8 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     $('#oaTemplatesListBtn').classList.toggle('active', auditsSubView === 'templates');
     $('#oaNewAuditBtn').style.display = auditsSubView === 'list' ? 'inline-flex' : 'none';
     $('#oaNewTemplateBtn').style.display = auditsSubView === 'templates' ? 'inline-flex' : 'none';
-    if (!loaded) { auditsContentEl.innerHTML = `<div class="oa-loading">Chargement…</div>`; return; }
+    if (!loaded) { auditsContentEl().innerHTML = `<div class="oa-loading">Chargement…</div>`; return; }
+    if (loadError) { auditsContentEl().innerHTML = `<div class="oa-error-box">Impossible de charger les données depuis Excel.<br>${escapeHtml(loadErrorMsg)}</div>`; return; }
     if (auditsSubView === 'templates') renderTemplatesGrid(); else renderAuditsList();
   }
   $('#oaAuditsListBtn').addEventListener('click', () => { auditsSubView = 'list'; renderAuditsTab(); });
@@ -1029,104 +969,54 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
   $('#oaNewAuditBtn').addEventListener('click', () => openTemplatePickerModal());
 
   function renderTemplatesGrid() {
-    if (templates.length === 0) {
-      auditsContentEl.innerHTML = `<div class="oa-empty"><div class="oa-display">Aucun modèle d'audit</div><p>Créez un modèle pour définir les points à contrôler (checklist ou notation).</p><button class="oa-btn oa-btn-primary" style="margin-top:12px" id="oaEmptyNewTpl">+ Nouveau modèle</button></div>`;
-      $('#oaEmptyNewTpl').addEventListener('click', () => openTemplateModal(null));
-      return;
-    }
-    auditsContentEl.innerHTML = `<div class="oa-tpl-grid">${templates.map(t => `
+    if (templates.length === 0) { auditsContentEl().innerHTML = `<div class="oa-empty"><div class="oa-display">Aucun modèle d'audit</div><p>Créez un modèle pour définir les points à contrôler.</p><button class="oa-btn oa-btn-primary" style="margin-top:12px" id="oaEmptyNewTpl">+ Nouveau modèle</button></div>`; $('#oaEmptyNewTpl').addEventListener('click', () => openTemplateModal(null)); return; }
+    auditsContentEl().innerHTML = `<div class="oa-tpl-grid">${templates.map(t => `
       <div class="oa-tpl-card" data-id="${t.id}">
         <div class="oa-tpl-card-cat">${escapeHtml(t.category) || 'Général'}</div>
-        <h3>${escapeHtml(t.name)}</h3>
-        <p>${escapeHtml(t.description) || (t.questions.length + ' point(s) de contrôle')}</p>
-        <div class="oa-tpl-card-foot">
-          <span class="oa-mono" style="font-size:11.5px; color:var(--ink-soft);">${t.questions.length} question(s)</span>
-          <div class="oa-tpl-card-actions">
-            <button class="oa-icon-btn oa-tpl-run" title="Lancer un audit">▶</button>
-            <button class="oa-icon-btn oa-tpl-edit" title="Modifier">✎</button>
-            <button class="oa-icon-btn oa-tpl-del" title="Supprimer">🗑</button>
-          </div>
-        </div>
-      </div>
-    `).join('')}</div>`;
-    auditsContentEl.querySelectorAll('.oa-tpl-card').forEach(card => {
+        <h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.description) || (t.questions.length + ' point(s) de contrôle')}</p>
+        <div class="oa-tpl-card-foot"><span class="oa-mono" style="font-size:11.5px; color:var(--ink-soft);">${t.questions.length} question(s)</span>
+          <div class="oa-tpl-card-actions"><button class="oa-icon-btn oa-tpl-run" title="Lancer un audit">▶</button><button class="oa-icon-btn oa-tpl-edit" title="Modifier">✎</button><button class="oa-icon-btn oa-tpl-del" title="Supprimer">🗑</button></div>
+        </div></div>`).join('')}</div>`;
+    auditsContentEl().querySelectorAll('.oa-tpl-card').forEach(card => {
       const id = card.dataset.id;
       card.querySelector('.oa-tpl-run').addEventListener('click', () => openAuditRunModal(null, id));
       card.querySelector('.oa-tpl-edit').addEventListener('click', () => openTemplateModal(id));
       card.querySelector('.oa-tpl-del').addEventListener('click', async () => {
-        if (!confirm('Supprimer ce modèle d\'audit ? Les audits déjà réalisés avec ce modèle resteront consultables.')) return;
-        try { await deleteTemplateRemote(id); showToast('Modèle supprimé'); renderAuditsTab(); } catch (e) { showToast('Échec de la suppression', true); }
+        if (!confirm("Supprimer ce modèle d'audit ? Les audits déjà réalisés resteront consultables.")) return;
+        try { await deleteTemplateRemote(id); showToast('Modèle supprimé'); renderAuditsTab(); } catch (e) { showToast('Échec : ' + e.message, true); }
       });
     });
   }
-
   function renderAuditsList() {
-    if (audits.length === 0) {
-      auditsContentEl.innerHTML = `<div class="oa-empty"><div class="oa-display">Aucun audit réalisé</div><p>Lancez un audit à partir d'un modèle pour commencer.</p><button class="oa-btn oa-btn-primary" style="margin-top:12px" id="oaEmptyNewAudit">+ Nouvel audit</button></div>`;
-      $('#oaEmptyNewAudit').addEventListener('click', () => openTemplatePickerModal());
-      return;
-    }
-    const sorted = [...audits].sort((a,b) => b.createdAt - a.createdAt);
-    auditsContentEl.innerHTML = `
-      <div class="oa-table-wrap"><table class="oa-table">
-        <thead><tr><th>Date</th><th>Modèle</th><th>Lieu</th><th>Auditeur</th><th>Statut</th><th>Non-conformités</th></tr></thead>
-        <tbody>${sorted.map(a => {
-          const nc = openNCCount(a); const ncOpen = openUnconvertedNCCount(a);
-          return `<tr data-id="${a.id}" class="oa-row-open">
-            <td class="oa-mono">${fmtDate(a.date)}</td>
-            <td>${escapeHtml(a.templateName)}</td>
-            <td>${escapeHtml(a.location) || '—'}</td>
-            <td>${escapeHtml(a.auditor) || '—'}</td>
-            <td>${a.status === 'completed' ? badgeStatus('done') : badgeStatus('inprogress')}</td>
-            <td class="${nc > 0 ? 'oa-nc-count' : 'oa-nc-count oa-nc-zero'}">${nc}${ncOpen > 0 ? ` (${ncOpen} sans action)` : ''}</td>
-          </tr>`;
-        }).join('')}</tbody>
-      </table></div>
-    `;
-    auditsContentEl.querySelectorAll('.oa-row-open').forEach(row => row.addEventListener('click', () => openAuditDetail(row.dataset.id)));
+    if (audits.length === 0) { auditsContentEl().innerHTML = `<div class="oa-empty"><div class="oa-display">Aucun audit réalisé</div><p>Lancez un audit à partir d'un modèle pour commencer.</p><button class="oa-btn oa-btn-primary" style="margin-top:12px" id="oaEmptyNewAudit">+ Nouvel audit</button></div>`; $('#oaEmptyNewAudit').addEventListener('click', () => openTemplatePickerModal()); return; }
+    const sorted = [...audits].reverse();
+    auditsContentEl().innerHTML = `<div class="oa-table-wrap"><table class="oa-table"><thead><tr><th>Date</th><th>Modèle</th><th>Lieu</th><th>Auditeur</th><th>Statut</th><th>Non-conformités</th></tr></thead><tbody>${sorted.map(a => {
+      const nc = openNCCount(a), ncOpen = openUnconvertedNCCount(a);
+      return `<tr data-id="${a.id}" class="oa-row-open"><td class="oa-mono">${fmtDate(a.date)}</td><td>${escapeHtml(a.templateName)}</td><td>${escapeHtml(a.location) || '—'}</td><td>${escapeHtml(a.auditor) || '—'}</td><td>${a.status === 'completed' ? badgeStatus('done') : badgeStatus('inprogress')}</td><td class="${nc > 0 ? 'oa-nc-count' : 'oa-nc-count oa-nc-zero'}">${nc}${ncOpen > 0 ? ` (${ncOpen} sans action)` : ''}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+    auditsContentEl().querySelectorAll('.oa-row-open').forEach(row => row.addEventListener('click', () => openAuditDetail(row.dataset.id)));
   }
 
-  // ---------- Template modal ----------
+  // ================= Template modal =================
   function openTemplateModal(id) {
-    const t = id ? templates.find(x => x.id === id) : { id: uid('tpl'), name: '', category: '', description: '', questions: [], createdAt: Date.now() };
+    const t = id ? templates.find(x => x.id === id) : { id: uid('tpl'), name: '', category: '', description: '', questions: [] };
     templateQuestions = t.questions.map(q => ({ ...q }));
-    const overlay = document.createElement('div');
-    overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
-    overlay.innerHTML = `
-      <div class="oa-modal">
-        <div class="oa-modal-head"><h2>${id ? 'Modifier le modèle' : 'Nouveau modèle d\'audit'}</h2><button class="oa-close" id="oaModalClose">✕</button></div>
-        <div class="oa-row2">
-          <div class="oa-field"><label>Nom du modèle</label><input type="text" id="tName" value="${escapeHtml(t.name)}" placeholder="Ex : Audit 5S atelier" /></div>
-          <div class="oa-field"><label>Catégorie</label><input type="text" id="tCategory" value="${escapeHtml(t.category)}" placeholder="Ex : Sécurité, Qualité, 5S…" /></div>
-        </div>
-        <div class="oa-field"><label>Description</label><textarea id="tDesc" placeholder="Objectif de cet audit">${escapeHtml(t.description)}</textarea></div>
-        <div class="oa-field">
-          <label>Points de contrôle</label>
-          <div id="tQuestions"></div>
-          <button class="oa-btn oa-btn-ghost oa-btn-sm" id="tAddQ" style="margin-top:6px;">+ Ajouter un point de contrôle</button>
-        </div>
-        <div class="oa-modal-footer">
-          <div>${id ? `<button class="oa-btn oa-btn-danger oa-btn-sm" id="tDeleteBtn">Supprimer le modèle</button>` : '<span></span>'}</div>
-          <div class="oa-modal-footer-right">
-            <button class="oa-btn oa-btn-ghost oa-btn-sm" id="tCancelBtn">Annuler</button>
-            <button class="oa-btn oa-btn-primary oa-btn-sm" id="tSaveBtn">Enregistrer</button>
-          </div>
-        </div>
-      </div>
-    `;
+    const overlay = document.createElement('div'); overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
+    overlay.innerHTML = `<div class="oa-modal">
+      <div class="oa-modal-head"><h2>${id ? 'Modifier le modèle' : "Nouveau modèle d'audit"}</h2><button class="oa-close" id="oaModalClose">✕</button></div>
+      <div class="oa-row2"><div class="oa-field"><label>Nom du modèle</label><input type="text" id="tName" value="${escapeHtml(t.name)}" placeholder="Ex : Audit 5S atelier" /></div>
+        <div class="oa-field"><label>Catégorie</label><input type="text" id="tCategory" value="${escapeHtml(t.category)}" placeholder="Ex : Sécurité, Qualité, 5S…" /></div></div>
+      <div class="oa-field"><label>Description</label><textarea id="tDesc" placeholder="Objectif de cet audit">${escapeHtml(t.description)}</textarea></div>
+      <div class="oa-field"><label>Points de contrôle</label><div id="tQuestions"></div><button class="oa-btn oa-btn-ghost oa-btn-sm" id="tAddQ" style="margin-top:6px;">+ Ajouter un point de contrôle</button></div>
+      <div class="oa-modal-footer"><div>${id ? `<button class="oa-btn oa-btn-danger oa-btn-sm" id="tDeleteBtn">Supprimer le modèle</button>` : '<span></span>'}</div>
+        <div class="oa-modal-footer-right"><button class="oa-btn oa-btn-ghost oa-btn-sm" id="tCancelBtn">Annuler</button><button class="oa-btn oa-btn-primary oa-btn-sm" id="tSaveBtn">Enregistrer</button></div></div>
+    </div>`;
     document.body.appendChild(overlay);
-
     function renderQ() {
-      $('#tQuestions').innerHTML = templateQuestions.map((q, i) => `
-        <div class="oa-qrow" data-idx="${i}">
-          <input type="text" value="${escapeHtml(q.text)}" placeholder="Ex : Les issues de secours sont dégagées" data-role="text" />
-          <select data-role="type">
-            <option value="checklist" ${q.type==='checklist'?'selected':''}>Conforme / Non-conforme</option>
-            <option value="scored" ${q.type==='scored'?'selected':''}>Note / 5</option>
-          </select>
-          <button data-role="del" title="Retirer">✕</button>
-        </div>
-      `).join('') || `<div class="oa-field-hint">Aucun point de contrôle pour l'instant.</div>`;
+      $('#tQuestions').innerHTML = templateQuestions.map((q, i) => `<div class="oa-qrow" data-idx="${i}">
+        <input type="text" value="${escapeHtml(q.text)}" placeholder="Ex : Les issues de secours sont dégagées" data-role="text" />
+        <select data-role="type"><option value="checklist" ${q.type==='checklist'?'selected':''}>Conforme / Non-conforme</option><option value="scored" ${q.type==='scored'?'selected':''}>Note / 5</option></select>
+        <button data-role="del" title="Retirer">✕</button></div>`).join('') || `<div class="oa-field-hint">Aucun point de contrôle pour l'instant.</div>`;
       $('#tQuestions').querySelectorAll('.oa-qrow').forEach(row => {
         const idx = Number(row.dataset.idx);
         row.querySelector('[data-role="text"]').addEventListener('input', (e) => { templateQuestions[idx].text = e.target.value; });
@@ -1140,178 +1030,122 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     $('#tCancelBtn').addEventListener('click', closeModal);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
     if (id) $('#tDeleteBtn').addEventListener('click', async () => {
-      if (!confirm('Supprimer ce modèle d\'audit ?')) return;
-      try { await deleteTemplateRemote(id); showToast('Modèle supprimé'); closeModal(); renderAuditsTab(); } catch (e) { showToast('Échec', true); }
+      if (!confirm("Supprimer ce modèle d'audit ?")) return;
+      try { await deleteTemplateRemote(id); showToast('Modèle supprimé'); closeModal(); renderAuditsTab(); } catch (e) { showToast('Échec : ' + e.message, true); }
     });
     $('#tSaveBtn').addEventListener('click', async () => {
       const name = $('#tName').value.trim();
       if (!name) { showToast('Le nom du modèle est obligatoire', true); return; }
       const cleanQuestions = templateQuestions.filter(q => q.text.trim()).map(q => ({ ...q, text: q.text.trim() }));
       const updated = { ...t, name, category: $('#tCategory').value.trim(), description: $('#tDesc').value.trim(), questions: cleanQuestions };
+      const btn = $('#tSaveBtn'); btn.disabled = true;
       try {
         const isNew = !templates.find(x => x.id === updated.id);
         if (isNew) templates.push(updated); else templates = templates.map(x => x.id === updated.id ? updated : x);
-        await saveTemplate(updated);
-        if (isNew) await persistTemplateIds();
+        await persistTemplateRemote(updated, isNew);
         showToast('Modèle enregistré'); closeModal(); renderAuditsTab();
-      } catch (e) { showToast("Échec de l'enregistrement", true); }
+      } catch (e) { showToast("Échec de l'enregistrement : " + e.message, true); btn.disabled = false; }
     });
   }
 
-  // ---------- Template picker ----------
+  // ================= Template picker =================
   function openTemplatePickerModal() {
-    if (templates.length === 0) { showToast('Créez d\'abord un modèle d\'audit', true); auditsSubView = 'templates'; renderAuditsTab(); return; }
-    const overlay = document.createElement('div');
-    overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
-    overlay.innerHTML = `
-      <div class="oa-modal">
-        <div class="oa-modal-head"><h2>Choisir un modèle</h2><button class="oa-close" id="oaModalClose">✕</button></div>
-        <div class="oa-tpl-grid">${templates.map(t => `
-          <div class="oa-tpl-card" data-id="${t.id}" style="cursor:pointer;">
-            <div class="oa-tpl-card-cat">${escapeHtml(t.category) || 'Général'}</div>
-            <h3>${escapeHtml(t.name)}</h3>
-            <p>${t.questions.length} point(s) de contrôle</p>
-          </div>
-        `).join('')}</div>
-      </div>
-    `;
+    if (templates.length === 0) { showToast("Créez d'abord un modèle d'audit", true); auditsSubView = 'templates'; renderAuditsTab(); return; }
+    const overlay = document.createElement('div'); overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
+    overlay.innerHTML = `<div class="oa-modal"><div class="oa-modal-head"><h2>Choisir un modèle</h2><button class="oa-close" id="oaModalClose">✕</button></div>
+      <div class="oa-tpl-grid">${templates.map(t => `<div class="oa-tpl-card" data-id="${t.id}" style="cursor:pointer;"><div class="oa-tpl-card-cat">${escapeHtml(t.category) || 'Général'}</div><h3>${escapeHtml(t.name)}</h3><p>${t.questions.length} point(s) de contrôle</p></div>`).join('')}</div></div>`;
     document.body.appendChild(overlay);
     $('#oaModalClose').addEventListener('click', closeModal);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
     overlay.querySelectorAll('.oa-tpl-card').forEach(card => card.addEventListener('click', () => { const id = card.dataset.id; closeModal(); openAuditRunModal(null, id); }));
   }
 
-  // ---------- Audit run modal ----------
+  // ================= Audit run modal =================
   function openAuditRunModal(auditId, templateId) {
     const audit = auditId ? audits.find(a => a.id === auditId) : null;
     const template = audit ? templates.find(t => t.id === audit.templateId) : templates.find(t => t.id === templateId);
     if (!template) { showToast('Modèle introuvable', true); return; }
-    const current = audit || { id: uid('aud'), templateId: template.id, templateName: template.name, title: template.name, auditor: profile.name || '', location: '', date: todayISO(), status: 'draft', createdAt: Date.now(), updatedAt: Date.now(), answers: [] };
-    runAnswers = template.questions.map(q => {
-      const existing = current.answers.find(a => a.questionId === q.id);
-      return existing ? { ...existing } : { questionId: q.id, questionText: q.text, type: q.type, value: '', comment: '', photo: null, nonConformity: false, actionCreated: false };
-    });
+    const isNewAudit = !audit;
+    const current = audit || { id: uid('aud'), templateId: template.id, templateName: template.name, title: template.name, auditor: profile.name || '', location: '', date: todayISO(), status: 'draft', answers: [] };
+    runAnswers = template.questions.map(q => { const existing = current.answers.find(a => a.questionId === q.id); return existing ? { ...existing } : { id: uid('ans'), questionId: q.id, questionText: q.text, type: q.type, value: '', comment: '', nonConformity: false, actionCreated: false }; });
 
-    const overlay = document.createElement('div');
-    overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
-    overlay.innerHTML = `
-      <div class="oa-modal oa-modal-wide">
-        <div class="oa-modal-head"><div><h2>${audit ? 'Modifier l\'audit' : 'Nouvel audit'}</h2><p>${escapeHtml(template.name)}</p></div><button class="oa-close" id="oaModalClose">✕</button></div>
-        <div class="oa-row3">
-          <div class="oa-field"><label>Date</label><input type="date" id="rDate" value="${current.date}" /></div>
-          <div class="oa-field"><label>Auditeur</label><input type="text" id="rAuditor" value="${escapeHtml(current.auditor)}" placeholder="Votre nom" /></div>
-          <div class="oa-field"><label>Zone / lieu</label><input type="text" id="rLocation" value="${escapeHtml(current.location)}" placeholder="Ex : Ligne 2" /></div>
-        </div>
-        <div id="rQuestions"></div>
-        <div class="oa-modal-footer">
-          <div>${audit ? `<button class="oa-btn oa-btn-danger oa-btn-sm" id="rDeleteBtn">Supprimer l'audit</button>` : '<span></span>'}</div>
-          <div class="oa-modal-footer-right">
-            <button class="oa-btn oa-btn-ghost oa-btn-sm" id="rCancelBtn">Annuler</button>
-            <button class="oa-btn oa-btn-ghost oa-btn-sm" id="rDraftBtn">Enregistrer le brouillon</button>
-            <button class="oa-btn oa-btn-primary oa-btn-sm" id="rDoneBtn">Terminer l'audit</button>
-          </div>
-        </div>
-      </div>
-    `;
+    const overlay = document.createElement('div'); overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
+    overlay.innerHTML = `<div class="oa-modal oa-modal-wide">
+      <div class="oa-modal-head"><div><h2>${audit ? "Modifier l'audit" : 'Nouvel audit'}</h2><p>${escapeHtml(template.name)}</p></div><button class="oa-close" id="oaModalClose">✕</button></div>
+      <div class="oa-row3"><div class="oa-field"><label>Date</label><input type="date" id="rDate" value="${current.date}" /></div>
+        <div class="oa-field"><label>Auditeur</label><input type="text" id="rAuditor" value="${escapeHtml(current.auditor)}" placeholder="Votre nom" /></div>
+        <div class="oa-field"><label>Zone / lieu</label><input type="text" id="rLocation" value="${escapeHtml(current.location)}" placeholder="Ex : Ligne 2" /></div></div>
+      <div id="rQuestions"></div>
+      <div class="oa-modal-footer"><div>${audit ? `<button class="oa-btn oa-btn-danger oa-btn-sm" id="rDeleteBtn">Supprimer l'audit</button>` : '<span></span>'}</div>
+        <div class="oa-modal-footer-right"><button class="oa-btn oa-btn-ghost oa-btn-sm" id="rCancelBtn">Annuler</button><button class="oa-btn oa-btn-ghost oa-btn-sm" id="rDraftBtn">Enregistrer le brouillon</button><button class="oa-btn oa-btn-primary oa-btn-sm" id="rDoneBtn">Terminer l'audit</button></div></div>
+    </div>`;
     document.body.appendChild(overlay);
-
     function renderQuestions() {
-      $('#rQuestions').innerHTML = runAnswers.map((ans, i) => `
-        <div class="oa-qcard" data-idx="${i}">
-          <div class="oa-qcard-title">${i+1}. ${escapeHtml(ans.questionText)}</div>
-          ${ans.type === 'checklist' ? `
-            <div class="oa-radio-group">
-              <label class="oa-radio-opt oa-radio-conforme ${ans.value==='conforme'?'checked':''}"><input type="radio" name="rv${i}" value="conforme" ${ans.value==='conforme'?'checked':''}/> Conforme</label>
-              <label class="oa-radio-opt oa-radio-nonconforme ${ans.value==='non-conforme'?'checked':''}"><input type="radio" name="rv${i}" value="non-conforme" ${ans.value==='non-conforme'?'checked':''}/> Non-conforme</label>
-              <label class="oa-radio-opt oa-radio-na ${ans.value==='na'?'checked':''}"><input type="radio" name="rv${i}" value="na" ${ans.value==='na'?'checked':''}/> N/A</label>
-            </div>
-          ` : `
-            <div class="oa-score-row">${[1,2,3,4,5].map(n => `<button type="button" class="oa-score-opt ${Number(ans.value)===n?'checked':''}" data-score="${n}">${n}</button>`).join('')}</div>
-          `}
-          <textarea placeholder="Commentaire (optionnel)" data-role="comment" style="width:100%; min-height:44px; padding:8px; border:1px solid var(--line); border-radius:4px; font-family:inherit; background:var(--surface);">${escapeHtml(ans.comment)}</textarea>
-          <label class="oa-file-btn" style="margin-top:8px; display:inline-block;">📷 ${ans.photo ? 'Remplacer la photo' : 'Ajouter une photo'}<input type="file" accept="image/*" data-role="photo" style="display:none" /></label>
-          ${ans.photo ? `<div class="oa-attach-list"><div class="oa-attach-thumb"><img src="${ans.photo}" class="oa-attach-view" /></div></div>` : ''}
-          <label class="oa-nc-checkbox"><input type="checkbox" data-role="nc" ${ans.nonConformity?'checked':''}/> Signaler comme non-conformité (créera une proposition d'action)</label>
-        </div>
-      `).join('');
+      $('#rQuestions').innerHTML = runAnswers.map((ans, i) => `<div class="oa-qcard" data-idx="${i}">
+        <div class="oa-qcard-title">${i+1}. ${escapeHtml(ans.questionText)}</div>
+        ${ans.type === 'checklist' ? `<div class="oa-radio-group">
+            <label class="oa-radio-opt oa-radio-conforme ${ans.value==='conforme'?'checked':''}"><input type="radio" name="rv${i}" value="conforme" ${ans.value==='conforme'?'checked':''}/> Conforme</label>
+            <label class="oa-radio-opt oa-radio-nonconforme ${ans.value==='non-conforme'?'checked':''}"><input type="radio" name="rv${i}" value="non-conforme" ${ans.value==='non-conforme'?'checked':''}/> Non-conforme</label>
+            <label class="oa-radio-opt oa-radio-na ${ans.value==='na'?'checked':''}"><input type="radio" name="rv${i}" value="na" ${ans.value==='na'?'checked':''}/> N/A</label></div>`
+          : `<div class="oa-score-row">${[1,2,3,4,5].map(n => `<button type="button" class="oa-score-opt ${Number(ans.value)===n?'checked':''}" data-score="${n}">${n}</button>`).join('')}</div>`}
+        <textarea placeholder="Commentaire (optionnel)" data-role="comment" style="width:100%; min-height:44px; padding:8px; border:1px solid var(--line); border-radius:4px; font-family:inherit; background:var(--surface);">${escapeHtml(ans.comment)}</textarea>
+        <label class="oa-nc-checkbox"><input type="checkbox" data-role="nc" ${ans.nonConformity?'checked':''}/> Signaler comme non-conformité</label>
+      </div>`).join('');
       $('#rQuestions').querySelectorAll('.oa-qcard').forEach(card => {
         const idx = Number(card.dataset.idx);
-        card.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => {
-          runAnswers[idx].value = r.value;
-          if (r.value === 'non-conforme') runAnswers[idx].nonConformity = true;
-          renderQuestions();
-        }));
+        card.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', () => { runAnswers[idx].value = r.value; if (r.value === 'non-conforme') runAnswers[idx].nonConformity = true; renderQuestions(); }));
         card.querySelectorAll('.oa-score-opt').forEach(btn => btn.addEventListener('click', () => { runAnswers[idx].value = btn.dataset.score; renderQuestions(); }));
         card.querySelector('[data-role="comment"]').addEventListener('input', (e) => { runAnswers[idx].comment = e.target.value; });
         card.querySelector('[data-role="nc"]').addEventListener('change', (e) => { runAnswers[idx].nonConformity = e.target.checked; });
-        const photoInput = card.querySelector('[data-role="photo"]');
-        if (photoInput) photoInput.addEventListener('change', async (e) => {
-          if (!e.target.files[0]) return;
-          try { runAnswers[idx].photo = await compressImage(e.target.files[0]); renderQuestions(); } catch (err) { showToast("Impossible de traiter l'image", true); }
-        });
       });
     }
     renderQuestions();
-
     $('#oaModalClose').addEventListener('click', closeModal);
     $('#rCancelBtn').addEventListener('click', closeModal);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
     if (audit) $('#rDeleteBtn').addEventListener('click', async () => {
       if (!confirm('Supprimer cet audit ?')) return;
-      audits = audits.filter(a => a.id !== audit.id);
-      try { await window.storage.delete('audit:' + audit.id, true); await persistAuditIds(); showToast('Audit supprimé'); closeModal(); renderAuditsTab(); } catch (e) { showToast('Échec', true); }
+      try { await deleteAuditRemote(audit.id); showToast('Audit supprimé'); closeModal(); renderAuditsTab(); } catch (e) { showToast('Échec : ' + e.message, true); }
     });
-
     async function persist(status) {
-      const updated = { ...current, date: $('#rDate').value, auditor: $('#rAuditor').value.trim(), location: $('#rLocation').value.trim(), status, answers: runAnswers, updatedAt: Date.now() };
+      const updated = { ...current, date: $('#rDate').value, auditor: $('#rAuditor').value.trim(), location: $('#rLocation').value.trim(), status, answers: runAnswers };
       const isNew = !audits.find(a => a.id === updated.id);
       if (isNew) audits.push(updated); else audits = audits.map(a => a.id === updated.id ? updated : a);
-      await saveAudit(updated);
-      if (isNew) await persistAuditIds();
+      await persistAuditRemote(updated, isNew);
       return updated;
     }
     $('#rDraftBtn').addEventListener('click', async () => {
-      try { await persist('draft'); showToast('Brouillon enregistré'); closeModal(); renderAuditsTab(); } catch (e) { showToast('Échec', true); }
+      const btn = $('#rDraftBtn'); btn.disabled = true;
+      try { await persist('draft'); showToast('Brouillon enregistré'); closeModal(); renderAuditsTab(); } catch (e) { showToast('Échec : ' + e.message, true); btn.disabled = false; }
     });
     $('#rDoneBtn').addEventListener('click', async () => {
+      const btn = $('#rDoneBtn'); btn.disabled = true;
       try {
         const updated = await persist('completed');
-        showToast('Audit terminé');
-        closeModal();
+        showToast('Audit terminé'); closeModal();
         const ncCount = openUnconvertedNCCount(updated);
         if (ncCount > 0) openProposalModal(updated.id); else renderAuditsTab();
-      } catch (e) { showToast('Échec', true); }
+      } catch (e) { showToast('Échec : ' + e.message, true); btn.disabled = false; }
     });
   }
 
-  // ---------- Audit detail ----------
+  // ================= Audit detail =================
   function openAuditDetail(auditId) {
     const audit = audits.find(a => a.id === auditId);
     if (!audit) return;
     const ncOpen = openUnconvertedNCCount(audit);
-    const overlay = document.createElement('div');
-    overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
-    overlay.innerHTML = `
-      <div class="oa-modal oa-modal-wide">
-        <div class="oa-modal-head"><div><h2>${escapeHtml(audit.templateName)}</h2><p>${fmtDate(audit.date)} · ${escapeHtml(audit.location) || 'lieu non précisé'} · Auditeur : ${escapeHtml(audit.auditor) || '—'}</p></div><button class="oa-close" id="oaModalClose">✕</button></div>
-        ${audit.answers.map((ans,i) => `
-          <div class="oa-qcard">
-            <div class="oa-qcard-title">${i+1}. ${escapeHtml(ans.questionText)} ${ans.nonConformity ? '<span class="oa-badge oa-prio-critical" style="margin-left:6px;">Non-conformité</span>' : ''}</div>
-            <div style="font-size:13px;">${ans.type === 'checklist' ? (ans.value ? { conforme: '✅ Conforme', 'non-conforme': '❌ Non-conforme', na: '➖ N/A' }[ans.value] : 'Non répondu') : (ans.value ? 'Note : ' + ans.value + '/5' : 'Non noté')}</div>
-            ${ans.comment ? `<div style="font-size:12.5px; color:var(--ink-soft); margin-top:6px;">${escapeHtml(ans.comment)}</div>` : ''}
-            ${ans.photo ? `<div class="oa-attach-list"><div class="oa-attach-thumb"><img src="${ans.photo}" class="oa-attach-view" /></div></div>` : ''}
-            ${ans.actionCreated ? `<div style="font-size:11.5px; color:var(--success); margin-top:6px;">✓ Action déjà créée dans le plan d'action</div>` : ''}
-          </div>
-        `).join('')}
-        <div class="oa-modal-footer">
-          <div class="oa-meta-line">${audit.status === 'completed' ? 'Audit terminé' : 'Brouillon'}</div>
-          <div class="oa-modal-footer-right">
-            <button class="oa-btn oa-btn-ghost oa-btn-sm" id="dEditBtn">${audit.status === 'completed' ? 'Voir / modifier les réponses' : 'Continuer le brouillon'}</button>
-            ${ncOpen > 0 ? `<button class="oa-btn oa-btn-primary oa-btn-sm" id="dPropBtn">Créer les actions (${ncOpen})</button>` : ''}
-          </div>
-        </div>
-      </div>
-    `;
+    const overlay = document.createElement('div'); overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
+    overlay.innerHTML = `<div class="oa-modal oa-modal-wide">
+      <div class="oa-modal-head"><div><h2>${escapeHtml(audit.templateName)}</h2><p>${fmtDate(audit.date)} · ${escapeHtml(audit.location) || 'lieu non précisé'} · Auditeur : ${escapeHtml(audit.auditor) || '—'}</p></div><button class="oa-close" id="oaModalClose">✕</button></div>
+      ${audit.answers.map((ans,i) => `<div class="oa-qcard">
+        <div class="oa-qcard-title">${i+1}. ${escapeHtml(ans.questionText)} ${ans.nonConformity ? '<span class="oa-badge oa-prio-critical" style="margin-left:6px;">Non-conformité</span>' : ''}</div>
+        <div style="font-size:13px;">${ans.type === 'checklist' ? (ans.value ? { conforme: '✅ Conforme', 'non-conforme': '❌ Non-conforme', na: '➖ N/A' }[ans.value] : 'Non répondu') : (ans.value ? 'Note : ' + ans.value + '/5' : 'Non noté')}</div>
+        ${ans.comment ? `<div style="font-size:12.5px; color:var(--ink-soft); margin-top:6px;">${escapeHtml(ans.comment)}</div>` : ''}
+        ${ans.actionCreated ? `<div style="font-size:11.5px; color:var(--success); margin-top:6px;">✓ Action déjà créée dans le plan d'action</div>` : ''}
+      </div>`).join('')}
+      <div class="oa-modal-footer"><div class="oa-meta-line">${audit.status === 'completed' ? 'Audit terminé' : 'Brouillon'}</div>
+        <div class="oa-modal-footer-right"><button class="oa-btn oa-btn-ghost oa-btn-sm" id="dEditBtn">${audit.status === 'completed' ? 'Voir / modifier les réponses' : 'Continuer le brouillon'}</button>${ncOpen > 0 ? `<button class="oa-btn oa-btn-primary oa-btn-sm" id="dPropBtn">Créer les actions (${ncOpen})</button>` : ''}</div></div>
+    </div>`;
     document.body.appendChild(overlay);
     $('#oaModalClose').addEventListener('click', closeModal);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
@@ -1319,141 +1153,60 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
     if (ncOpen > 0) $('#dPropBtn').addEventListener('click', () => { closeModal(); openProposalModal(audit.id); });
   }
 
-  // ---------- Proposal modal (non-conformities -> actions) ----------
+  // ================= Proposal modal =================
   function openProposalModal(auditId) {
     const audit = audits.find(a => a.id === auditId);
     if (!audit) return;
     const ncAnswers = audit.answers.map((ans, idx) => ({ ans, idx })).filter(x => x.ans.nonConformity && !x.ans.actionCreated);
     if (ncAnswers.length === 0) { showToast('Aucune non-conformité en attente'); renderAuditsTab(); return; }
-
-    const overlay = document.createElement('div');
-    overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
-    overlay.innerHTML = `
-      <div class="oa-modal oa-modal-wide">
-        <div class="oa-modal-head"><div><h2>Proposition d'actions</h2><p>Issues de l'audit "${escapeHtml(audit.templateName)}" du ${fmtDate(audit.date)}. Vérifiez et validez avant création.</p></div><button class="oa-close" id="oaModalClose">✕</button></div>
-        <div id="pList">${ncAnswers.map(({ans, idx}) => `
-          <div class="oa-prop-card" data-idx="${idx}">
-            <div class="oa-prop-card-head">
-              <input type="checkbox" checked data-role="include" />
-              <div style="flex:1;">
-                <div class="oa-prop-card-q">Point de contrôle : ${escapeHtml(ans.questionText)}</div>
-                <input type="text" data-role="title" value="${escapeHtml(ans.questionText)}" placeholder="Titre de l'action" style="width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:4px; font-family:inherit; font-weight:600; background:var(--surface);" />
-              </div>
-            </div>
-            <div class="oa-row3">
-              <div class="oa-field" style="margin-bottom:0;"><label>Responsable</label><input type="text" data-role="responsible" list="oaResponsibleListProp" placeholder="Nom" /></div>
-              <div class="oa-field" style="margin-bottom:0;"><label>Échéance</label><input type="date" data-role="due" value="${(function(){ const d = new Date(); d.setDate(d.getDate()+7); return d.toISOString().slice(0,10); })()}" /></div>
-              <div class="oa-field" style="margin-bottom:0;"><label>Priorité</label><select data-role="priority"><option value="high" selected>Haute</option><option value="critical">Critique</option><option value="normal">Normale</option><option value="low">Basse</option></select></div>
-            </div>
-          </div>
-        `).join('')}</div>
-        <datalist id="oaResponsibleListProp">${[...new Set(actions.map(a=>a.responsible).filter(Boolean))].map(n => `<option value="${escapeHtml(n)}">`).join('')}</datalist>
-        <div class="oa-modal-footer">
-          <button class="oa-btn oa-btn-ghost oa-btn-sm" id="pCancelBtn">Annuler</button>
-          <button class="oa-btn oa-btn-primary oa-btn-sm" id="pCreateBtn">Créer les actions sélectionnées</button>
-        </div>
-      </div>
-    `;
+    const overlay = document.createElement('div'); overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
+    overlay.innerHTML = `<div class="oa-modal oa-modal-wide">
+      <div class="oa-modal-head"><div><h2>Proposition d'actions</h2><p>Issues de l'audit "${escapeHtml(audit.templateName)}" du ${fmtDate(audit.date)}. Vérifiez et validez avant création.</p></div><button class="oa-close" id="oaModalClose">✕</button></div>
+      <div id="pList">${ncAnswers.map(({ans, idx}) => `<div class="oa-prop-card" data-idx="${idx}">
+          <div class="oa-prop-card-head"><input type="checkbox" checked data-role="include" />
+            <div style="flex:1;"><div class="oa-prop-card-q">Point de contrôle : ${escapeHtml(ans.questionText)}</div>
+              <input type="text" data-role="title" value="${escapeHtml(ans.questionText)}" placeholder="Titre de l'action" style="width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:4px; font-family:inherit; font-weight:600; background:var(--surface);" /></div></div>
+          <div class="oa-row3"><div class="oa-field" style="margin-bottom:0;"><label>Responsable</label><input type="text" data-role="responsible" list="oaResponsibleListProp" placeholder="Nom" /></div>
+            <div class="oa-field" style="margin-bottom:0;"><label>Échéance</label><input type="date" data-role="due" value="${(function(){ const d = new Date(); d.setDate(d.getDate()+7); return d.toISOString().slice(0,10); })()}" /></div>
+            <div class="oa-field" style="margin-bottom:0;"><label>Priorité</label><select data-role="priority"><option value="high" selected>Haute</option><option value="critical">Critique</option><option value="normal">Normale</option><option value="low">Basse</option></select></div></div>
+        </div>`).join('')}</div>
+      <datalist id="oaResponsibleListProp">${listResponsibles.map(n => `<option value="${escapeHtml(n)}">`).join('')}</datalist>
+      <div class="oa-modal-footer"><button class="oa-btn oa-btn-ghost oa-btn-sm" id="pCancelBtn">Annuler</button><button class="oa-btn oa-btn-primary oa-btn-sm" id="pCreateBtn">Créer les actions sélectionnées</button></div>
+    </div>`;
     document.body.appendChild(overlay);
     $('#oaModalClose').addEventListener('click', closeModal);
     $('#pCancelBtn').addEventListener('click', closeModal);
     overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
-
     $('#pCreateBtn').addEventListener('click', async () => {
       const cards = overlay.querySelectorAll('.oa-prop-card');
       const toCreate = [];
       cards.forEach(card => {
-        const include = card.querySelector('[data-role="include"]').checked;
-        if (!include) return;
+        if (!card.querySelector('[data-role="include"]').checked) return;
         const idx = Number(card.dataset.idx);
-        toCreate.push({
-          idx,
-          title: card.querySelector('[data-role="title"]').value.trim() || audit.answers[idx].questionText,
-          responsible: card.querySelector('[data-role="responsible"]').value.trim(),
-          dueDate: card.querySelector('[data-role="due"]').value,
-          priority: card.querySelector('[data-role="priority"]').value,
-        });
+        toCreate.push({ idx, title: card.querySelector('[data-role="title"]').value.trim() || audit.answers[idx].questionText,
+          responsible: card.querySelector('[data-role="responsible"]').value.trim(), dueDate: card.querySelector('[data-role="due"]').value, priority: card.querySelector('[data-role="priority"]').value });
       });
       if (toCreate.length === 0) { showToast('Sélectionnez au moins une non-conformité', true); return; }
       const btn = $('#pCreateBtn'); btn.disabled = true; btn.textContent = 'Création…';
       try {
         for (const item of toCreate) {
-          const newAction = {
-            id: uid('a'), title: item.title,
-            description: 'Non-conformité relevée lors de l\'audit "' + audit.templateName + '" (' + fmtDate(audit.date) + ')' + (audit.answers[item.idx].comment ? ' — ' + audit.answers[item.idx].comment : ''),
-            category: audit.location || audit.templateName, responsible: item.responsible, dueDate: item.dueDate, priority: item.priority,
-            status: 'todo', progress: 0, attachments: audit.answers[item.idx].photo ? [audit.answers[item.idx].photo] : [],
-            parentId: null, sourceAuditId: audit.id, sourceQuestionId: audit.answers[item.idx].questionId,
-            createdAt: Date.now(), updatedAt: Date.now(),
-          };
+          const newAction = { id: uid('a'), title: item.title,
+            description: `Non-conformité relevée lors de l'audit "${audit.templateName}" (${fmtDate(audit.date)})` + (audit.answers[item.idx].comment ? ' — ' + audit.answers[item.idx].comment : ''),
+            category: audit.location || audit.templateName, responsible: item.responsible, traceability: '', dueDate: item.dueDate, priority: item.priority,
+            status: 'todo', progress: 0, completionComments: [], effectivenessComments: [], effectivenessStatus: 'not_evaluated', effectivenessDate: '',
+            parentId: null, sourceAuditId: audit.id, sourceQuestionId: audit.answers[item.idx].questionId, createdAt: Date.now(), updatedAt: Date.now() };
           actions.push(newAction);
-          await saveAction(newAction);
+          await persistActionRemote(newAction, true);
           audit.answers[item.idx].actionCreated = true;
         }
-        await persistActionIds();
-        await saveAudit(audit);
-        showToast(toCreate.length + ' action(s) créée(s) dans le plan d\'action');
-        closeModal();
-        renderAuditsTab();
-      } catch (e) { showToast('Échec de la création des actions', true); btn.disabled = false; btn.textContent = 'Créer les actions sélectionnées'; }
+        await persistAuditRemote(audit, false);
+        showToast(toCreate.length + " action(s) créée(s) dans le plan d'action");
+        closeModal(); renderAuditsTab();
+      } catch (e) { showToast('Échec de la création des actions : ' + e.message, true); btn.disabled = false; btn.textContent = 'Créer les actions sélectionnées'; }
     });
   }
 
-  // ---------- List management modal ----------
-  function openManageListsModal() {
-    const overlay = document.createElement('div');
-    overlay.className = 'oa-overlay'; overlay.id = 'oaOverlay';
-    overlay.innerHTML = `
-      <div class="oa-modal">
-        <div class="oa-modal-head"><div><h2>Gérer les listes</h2><p>Ces valeurs alimentent les menus déroulants "Responsable" et "Zone / catégorie" du plan d'action.</p></div><button class="oa-close" id="oaModalClose">✕</button></div>
-        <div class="oa-list-mgr">
-          <div class="oa-list-mgr-col">
-            <h3>Responsables</h3>
-            <div id="mResp"></div>
-            <div class="oa-list-mgr-add"><input type="text" id="mRespInput" placeholder="Nouveau responsable" /><button class="oa-btn oa-btn-ghost oa-btn-sm" id="mRespAdd">Ajouter</button></div>
-          </div>
-          <div class="oa-list-mgr-col">
-            <h3>Zones / catégories</h3>
-            <div id="mCat"></div>
-            <div class="oa-list-mgr-add"><input type="text" id="mCatInput" placeholder="Nouvelle zone / catégorie" /><button class="oa-btn oa-btn-ghost oa-btn-sm" id="mCatAdd">Ajouter</button></div>
-          </div>
-        </div>
-        <div class="oa-modal-footer"><div></div><div class="oa-modal-footer-right"><button class="oa-btn oa-btn-ghost oa-btn-sm" id="mCloseBtn">Fermer</button></div></div>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-
-    function renderLists() {
-      $('#mResp').innerHTML = listResponsibles.length ? listResponsibles.map(v => `<div class="oa-list-mgr-item"><span>${escapeHtml(v)}</span><button data-val="${escapeHtml(v)}" data-role="delResp">Retirer</button></div>`).join('') : `<div class="oa-clog-empty">Aucune valeur pour l'instant.</div>`;
-      $('#mCat').innerHTML = listCategories.length ? listCategories.map(v => `<div class="oa-list-mgr-item"><span>${escapeHtml(v)}</span><button data-val="${escapeHtml(v)}" data-role="delCat">Retirer</button></div>`).join('') : `<div class="oa-clog-empty">Aucune valeur pour l'instant.</div>`;
-      $('#mResp').querySelectorAll('[data-role="delResp"]').forEach(btn => btn.addEventListener('click', async () => {
-        listResponsibles = listResponsibles.filter(v => v !== btn.dataset.val);
-        try { await persistListResponsibles(); renderLists(); } catch (e) { showToast('Échec de la suppression', true); }
-      }));
-      $('#mCat').querySelectorAll('[data-role="delCat"]').forEach(btn => btn.addEventListener('click', async () => {
-        listCategories = listCategories.filter(v => v !== btn.dataset.val);
-        try { await persistListCategories(); renderLists(); } catch (e) { showToast('Échec de la suppression', true); }
-      }));
-    }
-    renderLists();
-
-    $('#mRespAdd').addEventListener('click', async () => {
-      const v = $('#mRespInput').value.trim();
-      if (!v) return;
-      try { await addToResponsibleList(v); $('#mRespInput').value = ''; renderLists(); } catch (e) { showToast("Échec de l'ajout", true); }
-    });
-    $('#mCatAdd').addEventListener('click', async () => {
-      const v = $('#mCatInput').value.trim();
-      if (!v) return;
-      try { await addToCategoryList(v); $('#mCatInput').value = ''; renderLists(); } catch (e) { showToast("Échec de l'ajout", true); }
-    });
-    $('#oaModalClose').addEventListener('click', () => { closeModal(); renderPlanTab(); });
-    $('#mCloseBtn').addEventListener('click', () => { closeModal(); renderPlanTab(); });
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) { closeModal(); renderPlanTab(); } });
-  }
-  $('#oaManageListsBtn').addEventListener('click', openManageListsModal);
-
-  // ---------- Wire up toolbar (plan tab) ----------
+  // ================= Toolbar wiring =================
   $('#oaNewBtn').addEventListener('click', () => openActionModal(null));
   $('#oaSearch').addEventListener('input', (e) => { filters.search = e.target.value; renderPlanTab(); });
   $('#oaFilterStatus').addEventListener('change', (e) => { filters.status = e.target.value; renderPlanTab(); });
@@ -1463,8 +1216,12 @@ table.oa-table tbody td { padding: 11px 14px; vertical-align: middle; }
   $('#oaViewTableBtn').addEventListener('click', () => { view = 'table'; $('#oaViewTableBtn').classList.add('active'); $('#oaViewKanbanBtn').classList.remove('active'); renderPlanTab(); });
   $('#oaViewKanbanBtn').addEventListener('click', () => { view = 'kanban'; $('#oaViewKanbanBtn').classList.add('active'); $('#oaViewTableBtn').classList.remove('active'); renderPlanTab(); });
 
-  function render() { updateProfileChip(); if (currentTab === 'plan') renderPlanTab(); else renderAuditsTab(); }
+  function render() { if (currentTab === 'plan') renderPlanTab(); else renderAuditsTab(); }
 
-  loadAll();
+  // ================= Init =================
+  document.getElementById('oaSignInBtn').addEventListener('click', signIn);
+  initAuth();
 })();
 </script>
+</body>
+</html>
